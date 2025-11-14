@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kitchen Linen Services - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional kitchen linen services including aprons, towels, and chef wear. FSA compliant with HACCP color-coding systems.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../services-theme.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    /* Kitchen Linen Theme */
+    .service-page.kitchen-theme {
+      --service-primary: #d97706;
+      --service-primary-light: rgba(217, 119, 6, 0.1);
+    }
+    
+    .kitchen-theme .service-hero {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.9) 0%, rgba(217, 119, 6, 0.7) 100%), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover;
+    }
+    
+    .kitchen-theme .service-category-icon,
+    .kitchen-theme .service-detail-icon,
+    .kitchen-theme .service-cta,
+    .kitchen-theme .process-step-number {
+      background: var(--service-primary);
+    }
+    
+    .kitchen-theme .service-features li i {
+      color: var(--service-primary);
+    }
+
+    /* HACCP Color Coding Visual */
+    .haccp-colors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .color-item {
+      text-align: center;
+      padding: 1rem;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+    }
+
+    .color-red { background: #dc2626; }
+    .color-blue { background: #2563eb; }
+    .color-green { background: #059669; }
+    .color-yellow { background: #d97706; color: #000; }
+    .color-white { background: #ffffff; color: #000; border: 2px solid #e5e7eb; }
+
+    /* Compliance Badges */
+    .compliance-badges {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .compliance-badge {
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .compliance-badge i {
+      color: var(--service-primary);
+    }
+
+    /* Temperature Display */
+    .temperature-display {
+      background: linear-gradient(135deg, #fef3c7, #fed7aa);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .temperature-value {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--service-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .temperature-label {
+      color: var(--text-light);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="service-page kitchen-theme">
+  
+  <div id="header"></div>
+  
+  <main style="margin-top: 97px;">
+    <!-- Kitchen Linen Hero -->
+    <section class="service-hero">
+      <div class="container">
+        <div class="hero-badge">
+          <i data-lucide="chef-hat"></i>
+          <span>FSA Compliant Kitchen Linen</span>
+        </div>
+        <h1>Professional Kitchen Linen Services</h1>
+        <p>FSA compliant laundry services for commercial kitchens with HACCP color-coding systems. Professional cleaning for aprons, kitchen towels, chef wear, and all kitchen textiles. Daily service options available with rigorous hygiene standards.</p>
+        
+        <!-- Hero Image Placeholder -->
+        <div class="image-placeholder">
+          <div class="placeholder-number">1</div>
+          <i data-lucide="chef-hat" class="placeholder-icon"></i>
+          <span>Professional Commercial Kitchen Scene</span>
+        </div>
+
+        <!-- Compliance Badges -->
+        <div class="compliance-badges">
+          <div class="compliance-badge">
+            <i data-lucide="shield-check"></i>
+            FSA Compliant
+          </div>
+          <div class="compliance-badge">
+            <i data-lucide="file-check"></i>
+            HACCP Certified
+          </div>
+          <div class="compliance-badge">
+            <i data-lucide="award"></i>
+            ISO 9001:2015
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <button class="hero-cta-button primary" onclick="scrollToSection('haccp-system')">
+            <i data-lucide="shield"></i>
+            Explore Kitchen Services
+          </button>
+          <button class="hero-cta-button secondary" onclick="window.location.href='../../contact/'">
+            <i data-lucide="phone"></i>
+            Get Kitchen Quote
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kitchen Stats -->
+    <section class="service-stats">
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">71°C+</div>
+            <div class="stat-label">Wash Temperature</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">5-Color</div>
+            <div class="stat-label">HACCP System</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Emergency Service</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">FSA Compliant</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HACCP System Section -->
+    <section id="haccp-system" class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="shield-alert"></i>
+          </div>
+          <h2>HACCP Color-Coding System</h2>
+          <p>Professional color-coded laundry system for complete cross-contamination prevention in commercial kitchens</p>
+        </div>
+
+        <!-- HACCP Color Visualization -->
+        <div class="haccp-colors">
+          <div class="color-item color-red">
+            <i data-lucide="drumstick"></i>
+            <div>Red</div>
+            <small>Raw Meat</small>
+          </div>
+          <div class="color-item color-blue">
+            <i data-lucide="fish"></i>
+            <div>Blue</div>
+            <small>Raw Fish</small>
+          </div>
+          <div class="color-item color-green">
+            <i data-lucide="carrot"></i>
+            <div>Green</div>
+            <small>Vegetables</small>
+          </div>
+          <div class="color-item color-yellow">
+            <i data-lucide="utensils"></i>
+            <div>Yellow</div>
+            <small>Cooked Food</small>
+          </div>
+          <div class="color-item color-white">
+            <i data-lucide="milk"></i>
+            <div>White</div>
+            <small>Dairy</small>
+          </div>
+        </div>
+
+        <!-- Temperature Display -->
+        <div class="temperature-display">
+          <div class="temperature-value">71°C</div>
+          <div class="temperature-label">Minimum Wash Temperature for Pathogen Elimination</div>
+          <p style="margin-top: 1rem; color: #64748b;">HSE approved thermal disinfection for 3+ minutes to eliminate bacteria, viruses, and pathogens</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="shield-check"></i>
+            </div>
+            <h3>FSA Compliance Guarantee</h3>
+            <p>Fully compliant with Food Standards Agency requirements for commercial kitchen textiles. High-temperature washing eliminates all bacteria, viruses, and pathogens with separate processing for different contamination levels.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> High-temperature washing (71°C+)</li>
+              <li><i data-lucide="check"></i> Separate processing areas</li>
+              <li><i data-lucide="check"></i> Pathogen elimination guarantee</li>
+              <li><i data-lucide="check"></i> Health inspection ready</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="file-text"></i>
+              Request Compliance Info
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="palette"></i>
+            </div>
+            <h3>Color-Coded Processing</h3>
+            <p>Specialized handling of HACCP color-coded kitchen textiles with complete separation to prevent cross-contamination. Each color processed in dedicated machines following strict protocols.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Dedicated machine allocation</li>
+              <li><i data-lucide="check"></i> Separate transport containers</li>
+              <li><i data-lucide="check"></i> Color-specific detergents</li>
+              <li><i data-lucide="check"></i> Batch tracking system</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Learn About HACCP
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chef & Apron Services -->
+    <section class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="chef-hat"></i>
+          </div>
+          <h2>Chef Wear & Kitchen Apparel</h2>
+          <p>Professional laundering of chef uniforms, aprons, and kitchen staff apparel with heavy-duty stain removal</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="shirt"></i>
+            </div>
+            <h3>Chef Jackets & Pants</h3>
+            <p>Professional cleaning of chef jackets, pants, and formal kitchen wear with stain removal and crisp finishing for kitchen professionalism.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Heavy-duty stain removal</li>
+              <li><i data-lucide="check"></i> Crisp professional pressing</li>
+              <li><i data-lucide="check"></i> Bright white maintenance</li>
+              <li><i data-lucide="check"></i> Fabric preservation</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Request Chef Wear Service
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="apron"></i>
+            </div>
+            <h3>Kitchen Aprons</h3>
+            <p>Specialized cleaning for kitchen aprons with advanced grease and food stain removal. Heavy-duty processing for long-lasting cleanliness.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Grease stain expertise</li>
+              <li><i data-lucide="check"></i> Food spill removal</li>
+              <li><i data-lucide="check"></i> Sanitized processing</li>
+              <li><i data-lucide="check"></i> Quick turnaround</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Apron Services
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3>Staff Uniforms</h3>
+            <p>Complete uniform service for all kitchen staff including front-of-house and back-of-house apparel with consistent quality standards.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Complete uniform packages</li>
+              <li><i data-lucide="check"></i> Individual staff tracking</li>
+              <li><i data-lucide="check"></i> Emergency replacements</li>
+              <li><i data-lucide="check"></i> Flexible scheduling</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Request Uniform Service
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Towels & Cloths Section -->
+    <section class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="droplet"></i>
+          </div>
+          <h2>Kitchen Towels & Cleaning Cloths</h2>
+          <p>Hygienic cleaning of all kitchen textiles with food-safe detergents and sanitized wash cycles</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="wind"></i>
+            </div>
+            <h3>Kitchen Towels & Tea Towels</h3>
+            <p>Daily cleaning of kitchen towels and tea towels with advanced sanitization and absorbency maintenance for optimal performance.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> High-absorbency maintenance</li>
+              <li><i data-lucide="check"></i> Sanitized wash cycles</li>
+              <li><i data-lucide="check"></i> Food-safe detergents</li>
+              <li><i data-lucide="check"></i> Softness retention</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Request Towel Service
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="bar-chart-3"></i>
+            </div>
+            <h3>Bar Mops & Cleaning Cloths</h3>
+            <p>Specialized cleaning for bar mops and cleaning cloths with heavy-duty processing for grease and grime removal.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Grease removal expertise</li>
+              <li><i data-lucide="check"></i> Heavy-duty processing</li>
+              <li><i data-lucide="check"></i> Odor elimination</li>
+              <li><i data-lucide="check"></i> Quick-dry technology</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Cloth Services
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="package"></i>
+            </div>
+            <h3>Linen Rental Programs</h3>
+            <p>Complete linen rental solutions for kitchens without capital investment. Always have clean, compliant linens available.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> No capital investment</li>
+              <li><i data-lucide="check"></i> Regular replacement cycles</li>
+              <li><i data-lucide="check"></i> Flexible contract terms</li>
+              <li><i data-lucide="check"></i> Full inventory management</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Learn About Rental
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Schedule Section -->
+    <section class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="clock"></i>
+          </div>
+          <h2>Flexible Service Schedules</h2>
+          <p>Daily, weekly, or custom collection schedules to match your kitchen operations</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="sunrise"></i>
+            </div>
+            <h3>Daily Service</h3>
+            <p>Early morning collections and deliveries to ensure clean linens before kitchen prep begins. Perfect for high-volume operations.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Pre-opening deliveries</li>
+              <li><i data-lucide="check"></i> Multiple daily collections</li>
+              <li><i data-lucide="check"></i> Emergency replacements</li>
+              <li><i data-lucide="check"></i> 24/7 availability</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="calendar"></i>
+              Schedule Daily Service
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="file-text"></i>
+            </div>
+            <h3>Documentation & Compliance</h3>
+            <p>Complete wash records and compliance documentation for health inspector audits and quality assurance.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Temperature logs</li>
+              <li><i data-lucide="check"></i> Batch tracking</li>
+              <li><i data-lucide="check"></i> Compliance certificates</li>
+              <li><i data-lucide="check"></i> Audit support</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="download"></i>
+              Request Documentation
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Related Services</h2>
+          <p class="section-subtitle">Explore our complete range of hospitality solutions</p>
+        </div>
+        
+        <div class="quick-links-grid">
+          <a href="../restaurant-linen/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="utensils"></i>
+            </div>
+            <h3 class="quick-link-title">Restaurant Linens</h3>
+            <p class="quick-link-description">Tablecloths, napkins, and dining textiles for front-of-house</p>
+          </a>
+          
+          <a href="../hotel-linen/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="building"></i>
+            </div>
+            <h3 class="quick-link-title">Hotel Services</h3>
+            <p class="quick-link-description">Complete linen management for accommodation establishments</p>
+          </a>
+          
+          <a href="../../coverage-map/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="map"></i>
+            </div>
+            <h3 class="quick-link-title">Coverage Areas</h3>
+            <p class="quick-link-description">Check if we serve your kitchen location across London</p>
+          </a>
+          
+          <a href="../../sustainability/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="leaf"></i>
+            </div>
+            <h3 class="quick-link-title">Eco-Friendly</h3>
+            <p class="quick-link-description">Learn about our sustainable cleaning processes</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Ready for FSA Compliant Kitchen Laundry?</h2>
+        <p>Join London's leading restaurants and commercial kitchens who trust us with their hygiene-critical laundry needs.</p>
+        <div class="cta-buttons">
+          <a href="../../contact/" class="cta-button primary">
+            <i data-lucide="file-text"></i>
+            Get Compliance Quote
+          </a>
+          <a href="tel:+442071234567" class="cta-button secondary">
+            <i data-lucide="phone-call"></i>
+            Call Kitchen Specialist
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer"></div>
+  
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+
+    // Load header and footer
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('header').innerHTML = data;
+          setTimeout(() => {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }, 100);
+        })
+        .catch(error => console.error('Error loading header:', error));
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('footer').innerHTML = data;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        })
+        .catch(error => console.error('Error loading footer:', error));
+    }
+
+    // Scroll to section
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // WhatsApp function
+    function handleWhatsAppClick() {
+      const phoneNumber = "442071234567";
+      const message = "Hi, I'm interested in your FSA compliant kitchen linen services. Can you provide more information about your HACCP system?";
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+  </script>
+</body>
+</html>

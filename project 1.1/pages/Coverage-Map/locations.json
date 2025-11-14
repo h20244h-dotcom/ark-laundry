@@ -1,0 +1,290 @@
+{
+  "westminster": {
+    "id": "westminster",
+    "name": "Westminster Laundry",
+    "area": "Central London",
+    "areaSlug": "central-london",
+    "address": "123 Westminster Street, London SW1A 1AA",
+    "phone": "020 7123 4567",
+    "phoneRaw": "+442071234567",
+    "services": ["Hotel Linen", "Restaurant Laundry", "24/7 Emergency Service"],
+    "hours": {
+      "Monday - Friday": "6:00 AM - 10:00 PM",
+      "Saturday": "7:00 AM - 8:00 PM",
+      "Sunday": "8:00 AM - 6:00 PM"
+    },
+    "description": "Our flagship Westminster location offers premium laundry services in the heart of London."
+  },
+  "camden": {
+    "id": "camden",
+    "name": "Camden Laundry",
+    "area": "Central London", 
+    "areaSlug": "central-london",
+    "address": "456 Camden High Street, London NW1 8QP",
+    "phone": "020 7123 4568",
+    "phoneRaw": "+442071234568",
+    "services": ["Restaurant Laundry", "Cafes Wash & Fold", "Eco-Friendly Cleaning"],
+    "hours": {
+      "Monday - Friday": "7:00 AM - 9:00 PM",
+      "Saturday": "8:00 AM - 7:00 PM", 
+      "Sunday": "9:00 AM - 5:00 PM"
+    },
+    "description": "Serving the vibrant Camden area with fast turnaround times."
+  },
+  "islington": {
+    "id": "islington",
+    "name": "Islington Laundry",
+    "area": "Central London",
+    "areaSlug": "central-london", 
+    "address": "789 Upper Street, London N1 2XQ",
+    "phone": "020 7123 4569",
+    "phoneRaw": "+442071234569",
+    "services": ["Hotel Linen", "Gym & Spa Towels", "Commercial Laundry"],
+    "hours": {
+      "Monday - Friday": "6:30 AM - 10:30 PM",
+      "Saturday": "7:30 AM - 8:30 PM",
+      "Sunday": "8:30 AM - 6:30 PM"
+    },
+    "description": "Our Islington facility serves hotels, gyms, and spas across North London."
+  },
+  "southwark": {
+    "id": "southwark", 
+    "name": "Southwark Laundry",
+    "area": "Central London",
+    "areaSlug": "central-london",
+    "address": "101 Southwark Street, London SE1 0JA",
+    "phone": "020 7123 4570", 
+    "phoneRaw": "+442071234570",
+    "services": ["Restaurant Laundry", "Hotel Linen", "Same-Day Service"],
+    "hours": {
+      "Monday - Friday": "6:00 AM - 10:00 PM",
+      "Saturday": "7:00 AM - 8:00 PM",
+      "Sunday": "8:00 AM - 6:00 PM" 
+    },
+    "description": "Serving Southwark and surrounding areas with premium laundry services."
+  },
+  "hackney": {
+    "id": "hackney",
+    "name": "Hackney Laundry", 
+    "area": "Central London",
+    "areaSlug": "central-london",
+    "address": "202 Hackney Road, London E2 7NX",
+    "phone": "020 7123 4571",
+    "phoneRaw": "+442071234571", 
+    "services": ["Cafes Wash & Fold", "Restaurant Laundry", "Eco Cleaning"],
+    "hours": {
+      "Monday - Friday": "7:00 AM - 9:00 PM",
+      "Saturday": "8:00 AM - 7:00 PM",
+      "Sunday": "9:00 AM - 5:00 PM"
+    },
+    "description": "Serving the creative community of Hackney with reliable laundry services."
+  },
+  "tower-hamlets": {
+    "id": "tower-hamlets",
+    "name": "Tower Hamlets Laundry",
+    "area": "Central London", 
+    "areaSlug": "central-london",
+    "address": "303 Commercial Road, London E1 1LA",
+    "phone": "020 7123 4572",
+    "phoneRaw": "+442071234572",
+    "services": ["Hotel Linen", "Restaurant Laundry", "24/7 Service"],
+    "hours": {
+      "Monday - Friday": "6:00 AM - 11:00 PM", 
+      "Saturday": "7:00 AM - 9:00 PM",
+      "Sunday": "8:00 AM - 7:00 PM"
+    },
+    "description": "Serving Tower Hamlets and the City with premium business laundry services."
+  },
+  "lambeth": {
+    "id": "lambeth",
+    "name": "Lambeth Laundry",
+    "area": "Greater London",
+    "areaSlug": "greater-london",
+    "address": "321 Lambeth Road, London SE1 7JY",
+    "phone": "020 7123 4573",
+    "phoneRaw": "+442071234573",
+    "services": ["Kitchen Linen", "Restaurant Laundry", "Healthcare Linens"],
+    "hours": {
+      "Monday - Friday": "6:00 AM - 11:00 PM",
+      "Saturday": "7:00 AM - 9:00 PM", 
+      "Sunday": "8:00 AM - 7:00 PM"
+    },
+    "description": "Specializing in kitchen and healthcare linens in Lambeth."
+  },
+  "wandsworth": {
+    "id": "wandsworth",
+    "name": "Wandsworth Laundry", 
+    "area": "Greater London",
+    "areaSlug": "greater-london",
+    "address": "404 Wandsworth High Street, London SW18 4EF",
+    "phone": "020 7123 4574",
+    "phoneRaw": "+442071234574",
+    "services": ["Residential Services", "Hotel Linen", "Pickup & Delivery"],
+    "hours": {
+      "Monday - Friday": "7:00 AM - 9:00 PM",
+      "Saturday": "8:00 AM - 7:00 PM",
+      "Sunday": "9:00 AM - 5:00 PM"
+    },
+    "description": "Serving Wandsworth with residential and commercial laundry services."
+  },
+  "richmond": {
+    "id": "richmond",
+    "name": "Richmond Laundry",
+    "area": "Greater London",
+    "areaSlug": "greater-london", 
+    "address": "654 Richmond Road, Richmond TW9 1AA",
+    "phone": "020 7123 4575",
+    "phoneRaw": "+442071234575",
+    "services": ["Residential Services", "Hotel Linen", "Eco Cleaning"],
+    "hours": {
+      "Monday - Friday": "7:00 AM - 9:00 PM",
+      "Saturday": "8:00 AM - 7:00 PM",
+      "Sunday": "9:00 AM - 5:00 PM"
+    },
+    "description": "Serving Richmond and surrounding areas with premium services."
+  },
+  "greenwich": {
+    "id": "greenwich",
+    "name": "Greenwich Laundry",
+    "area": "Greater London", 
+    "areaSlug": "greater-london",
+    "address": "505 Greenwich High Road, London SE10 8JA",
+    "phone": "020 7123 4576",
+    "phoneRaw": "+442071234576",
+    "services": ["Hotel Linen", "Restaurant Laundry", "Maritime Services"],
+    "hours": {
+      "Monday - Friday": "6:30 AM - 10:00 PM",
+      "Saturday": "7:30 AM - 8:00 PM", 
+      "Sunday": "8:30 AM - 6:00 PM"
+    },
+    "description": "Serving Greenwich and maritime businesses with specialized laundry."
+  },
+  "kensington": {
+    "id": "kensington",
+    "name": "Kensington Laundry",
+    "area": "Greater London",
+    "areaSlug": "greater-london",
+    "address": "606 Kensington High Street, London W8 5NA", 
+    "phone": "020 7123 4577",
+    "phoneRaw": "+442071234577",
+    "services": ["Luxury Hotel Linen", "Fine Dining Restaurants", "Premium Service"],
+    "hours": {
+      "Monday - Friday": "6:00 AM - 10:00 PM",
+      "Saturday": "7:00 AM - 8:00 PM",
+      "Sunday": "8:00 AM - 6:00 PM"
+    },
+    "description": "Premium laundry services for Kensington's luxury hotels and restaurants."
+  },
+  "barnet": {
+    "id": "barnet", 
+    "name": "Barnet Laundry",
+    "area": "Greater London",
+    "areaSlug": "greater-london",
+    "address": "707 High Road, Barnet EN5 5UR",
+    "phone": "020 7123 4578",
+    "phoneRaw": "+442071234578", 
+    "services": ["Residential Services", "Commercial Laundry", "Bulk Processing"],
+    "hours": {
+      "Monday - Friday": "7:00 AM - 9:00 PM",
+      "Saturday": "8:00 AM - 7:00 PM",
+      "Sunday": "9:00 AM - 5:00 PM"
+    },
+    "description": "Serving Barnet and North London with comprehensive laundry services."
+  },
+  "oxford": {
+    "id": "oxford",
+    "name": "Oxford Laundry",
+    "area": "Outer London",
+    "areaSlug": "outer-london", 
+    "address": "987 Oxford Road, Oxford OX1 1AA",
+    "phone": "01865 123456",
+    "phoneRaw": "+441865123456",
+    "services": ["University Linens", "Hotel Services", "Conference Facilities"],
+    "hours": {
+      "Monday - Friday": "6:00 AM - 10:00 PM",
+      "Saturday": "7:00 AM - 8:00 PM",
+      "Sunday": "8:00 AM - 6:00 PM"
+    },
+    "description": "Specializing in university and conference facility linens in Oxford."
+  },
+  "reading": {
+    "id": "reading",
+    "name": "Reading Laundry",
+    "area": "Outer London",
+    "areaSlug": "outer-london",
+    "address": "111 Reading Road, Reading RG1 1AA", 
+    "phone": "0118 123 4567",
+    "phoneRaw": "+441181234567",
+    "services": ["Business Laundry", "Hotel Services", "Industrial Cleaning"],
+    "hours": {
+      "Monday - Friday": "6:30 AM - 10:30 PM",
+      "Saturday": "7:30 AM - 8:30 PM", 
+      "Sunday": "8:30 AM - 6:30 PM"
+    },
+    "description": "Serving Reading and Berkshire with commercial laundry solutions."
+  },
+  "brighton": {
+    "id": "brighton",
+    "name": "Brighton Laundry", 
+    "area": "Outer London",
+    "areaSlug": "outer-london",
+    "address": "222 Brighton Seafront, Brighton BN1 1AA",
+    "phone": "01273 123456", 
+    "phoneRaw": "+441273123456",
+    "services": ["Hotel Linen", "Spa Towels", "Beach Resort Services"],
+    "hours": {
+      "Monday - Friday": "7:00 AM - 9:00 PM",
+      "Saturday": "8:00 AM - 7:00 PM",
+      "Sunday": "9:00 AM - 5:00 PM"
+    },
+    "description": "Serving Brighton's hospitality industry with coastal laundry services."
+  },
+  "guildford": {
+    "id": "guildford",
+    "name": "Guildford Laundry",
+    "area": "Outer London",
+    "areaSlug": "outer-london",
+    "address": "333 Guildford High Street, Guildford GU1 1AA",
+    "phone": "01483 123456", 
+    "phoneRaw": "+441483123456",
+    "services": ["University Linens", "Hotel Services", "Residential Cleaning"],
+    "hours": {
+      "Monday - Friday": "7:00 AM - 9:00 PM",
+      "Saturday": "8:00 AM - 7:00 PM",
+      "Sunday": "9:00 AM - 5:00 PM" 
+    },
+    "description": "Serving Guildford and Surrey with comprehensive laundry services."
+  },
+  "slough": {
+    "id": "slough",
+    "name": "Slough Laundry",
+    "area": "Outer London", 
+    "areaSlug": "outer-london",
+    "address": "444 Slough Trading Estate, Slough SL1 1AA",
+    "phone": "01753 123456",
+    "phoneRaw": "+441753123456",
+    "services": ["Industrial Laundry", "Business Services", "Bulk Processing"],
+    "hours": {
+      "Monday - Friday": "6:00 AM - 10:00 PM",
+      "Saturday": "7:00 AM - 8:00 PM",
+      "Sunday": "8:00 AM - 6:00 PM"
+    },
+    "description": "Industrial laundry services for Slough's business community."
+  },
+  "cambridge": {
+    "id": "cambridge", 
+    "name": "Cambridge Laundry",
+    "area": "Outer London",
+    "areaSlug": "outer-london",
+    "address": "555 Cambridge Science Park, Cambridge CB1 1AA",
+    "phone": "01223 123456",
+    "phoneRaw": "+441223123456", 
+    "services": ["University Linens", "Research Facilities", "Hotel Services"],
+    "hours": {
+      "Monday - Friday": "6:30 AM - 10:30 PM",
+      "Saturday": "7:30 AM - 8:30 PM",
+      "Sunday": "8:30 AM - 6:30 PM"
+    },
+    "description": "Specializing in university and research facility linens in Cambridge."
+  }
+}

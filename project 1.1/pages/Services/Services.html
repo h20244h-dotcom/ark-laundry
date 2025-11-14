@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Services - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive commercial laundry services for hotels, restaurants, gyms, healthcare, and more across London. 24/7 collection and delivery.">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../assets/style.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    /* Service Theme Colors */
+    :root {
+      --service-hotel: #dc2626;
+      --service-restaurant: #d97706;
+      --service-healthcare: #059669;
+      --service-gym: #7c3aed;
+      --service-specialty: #0369a1;
+      --service-education: #9333ea;
+      --service-corporate: #475569;
+      
+      --service-hotel-light: rgba(220, 38, 38, 0.1);
+      --service-restaurant-light: rgba(217, 119, 6, 0.1);
+      --service-healthcare-light: rgba(5, 150, 105, 0.1);
+      --service-gym-light: rgba(124, 58, 237, 0.1);
+      --service-specialty-light: rgba(3, 105, 161, 0.1);
+    }
+
+    /* Main Services Hero */
+    .services-hero {
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.9) 0%, rgba(59, 130, 246, 0.8) 100%);
+      color: white;
+      padding: 10rem 0 6rem;
+      text-align: center;
+      margin-top: 97px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, transparent 99%, rgba(255,255,255,0.05) 99%) 0 0 / 100px 100px,
+        linear-gradient(0deg, transparent 99%, rgba(255,255,255,0.05) 99%) 0 0 / 100px 100px;
+      pointer-events: none;
+    }
+
+    .services-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .services-hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Image Placeholder */
+    .hero-image-placeholder {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 3rem;
+      margin: 2rem auto;
+      max-width: 800px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .placeholder-number {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      background: white;
+      color: #3b82f6;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .placeholder-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+
+    /* Hero CTA Buttons */
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero-cta-button {
+      padding: 1.25rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .hero-cta-button.primary {
+      background: white;
+      color: #3b82f6;
+    }
+    
+    .hero-cta-button.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .hero-cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Services Navigation */
+    .services-nav {
+      background: var(--background-light);
+      padding: 2rem 0;
+      position: sticky;
+      top: 97px;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    
+    .services-nav.scrolled {
+      position: fixed;
+      top: 120px;
+      right: 30px;
+      background: white;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      width: auto;
+      transform: translateX(0);
+    }
+    
+    .services-nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .services-nav.scrolled .services-nav-container {
+      max-width: none;
+      padding: 0;
+    }
+    
+    .services-nav-list {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .services-nav.scrolled .services-nav-list {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .services-nav-item {
+      margin: 0;
+    }
+    
+    .services-nav-link {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      position: relative;
+    }
+    
+    .services-nav.scrolled .services-nav-link {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      justify-content: center;
+    }
+    
+    .services-nav-link:hover,
+    .services-nav-link.active {
+      color: var(--primary-blue);
+      background: white;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.1);
+    }
+    
+    .services-nav.scrolled .services-nav-link:hover,
+    .services-nav.scrolled .services-nav-link.active {
+      background: var(--primary-blue);
+      color: white;
+    }
+    
+    .services-nav-icon {
+      transition: all 0.3s ease;
+      width: 20px;
+      height: 20px;
+    }
+    
+    .services-nav.scrolled .services-nav-icon {
+      width: 18px;
+      height: 18px;
+    }
+    
+    .services-nav-text {
+      transition: all 0.3s ease;
+    }
+    
+    .services-nav.scrolled .services-nav-text {
+      display: none;
+    }
+    
+    .services-nav.scrolled .services-nav-link:hover .services-nav-text {
+      display: block;
+      position: absolute;
+      left: -140px;
+      background: var(--primary-blue);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .services-nav.scrolled .services-nav-link:hover .services-nav-text::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: -6px;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid var(--primary-blue);
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Service Category Sections */
+    .service-category-section {
+      padding: 6rem 0;
+      scroll-margin-top: 200px;
+      position: relative;
+    }
+    
+    .service-category-section:nth-child(even) {
+      background: var(--background-light);
+    }
+
+    /* Background lines for service sections */
+    .service-category-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, transparent 99%, rgba(0,0,0,0.02) 99%) 0 0 / 50px 50px,
+        linear-gradient(0deg, transparent 99%, rgba(0,0,0,0.02) 99%) 0 0 / 50px 50px;
+      pointer-events: none;
+    }
+    
+    .service-category-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .service-category-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: white;
+    }
+
+    /* Service-specific icon colors */
+    .hotel-icon { background: var(--service-hotel); }
+    .restaurant-icon { background: var(--service-restaurant); }
+    .healthcare-icon { background: var(--service-healthcare); }
+    .gym-icon { background: var(--service-gym); }
+    .specialty-icon { background: var(--service-specialty); }
+    
+    .service-category-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    
+    .service-category-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .service-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .service-detail-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+      height: 100%;
+      position: relative;
+    }
+    
+    .service-detail-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .service-detail-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .hotel-card::before { background: var(--service-hotel); }
+    .restaurant-card::before { background: var(--service-restaurant); }
+    .healthcare-card::before { background: var(--service-healthcare); }
+    .gym-card::before { background: var(--service-gym); }
+    .specialty-card::before { background: var(--service-specialty); }
+    
+    .service-detail-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--background-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hotel-card .service-detail-icon { color: var(--service-hotel); }
+    .restaurant-card .service-detail-icon { color: var(--service-restaurant); }
+    .healthcare-card .service-detail-icon { color: var(--service-healthcare); }
+    .gym-card .service-detail-icon { color: var(--service-gym); }
+    .specialty-card .service-detail-icon { color: var(--service-specialty); }
+    
+    .service-detail-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+    
+    .service-detail-description {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    
+    .service-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+    
+    .service-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-dark);
+    }
+    
+    .service-features li i {
+      color: var(--success-green);
+    }
+    
+    .service-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-dark);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid var(--border-light);
+    }
+
+    .hotel-card .service-cta { 
+      background: var(--service-hotel-light);
+      color: var(--service-hotel);
+      border-color: var(--service-hotel-light);
+    }
+    .restaurant-card .service-cta { 
+      background: var(--service-restaurant-light);
+      color: var(--service-restaurant);
+      border-color: var(--service-restaurant-light);
+    }
+    .healthcare-card .service-cta { 
+      background: var(--service-healthcare-light);
+      color: var(--service-healthcare);
+      border-color: var(--service-healthcare-light);
+    }
+    .gym-card .service-cta { 
+      background: var(--service-gym-light);
+      color: var(--service-gym);
+      border-color: var(--service-gym-light);
+    }
+    .specialty-card .service-cta { 
+      background: var(--service-specialty-light);
+      color: var(--service-specialty);
+      border-color: var(--service-specialty-light);
+    }
+    
+    .service-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Quick Links Section */
+    .quick-links-section {
+      padding: 4rem 0;
+      background: white;
+    }
+
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .quick-link-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .quick-link-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .quick-link-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--background-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: var(--primary-blue);
+    }
+
+    .quick-link-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+
+    .quick-link-description {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+      color: white;
+      padding: 5rem 0;
+      text-align: center;
+    }
+    
+    .cta-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .cta-section p {
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.125rem;
+      transition: all 0.3s ease;
+    }
+    
+    .cta-button.primary {
+      background: white;
+      color: var(--primary-blue);
+    }
+    
+    .cta-button.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .services-hero h1 {
+        font-size: 3rem;
+      }
+      
+      .services-nav.scrolled {
+        right: 20px;
+        top: 110px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .services-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .services-hero p {
+        font-size: 1.125rem;
+      }
+      
+      .services-nav-list {
+        gap: 1rem;
+      }
+      
+      .services-nav-link {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+      
+      .services-nav.scrolled {
+        display: none;
+      }
+      
+      .service-category-title {
+        font-size: 2rem;
+      }
+      
+      .service-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cta-button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+      
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .hero-cta-button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+
+      .quick-links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .services-nav {
+        padding: 1.5rem 0;
+      }
+      
+      .services-nav-list {
+        gap: 0.5rem;
+      }
+      
+      .services-nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Header Container -->
+  <div id="header"></div>
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="services-hero">
+      <div class="container">
+        <h1>Our Premium Services</h1>
+        <p>Comprehensive commercial laundry solutions tailored for London's hospitality industry and beyond. 24/7 collection and delivery across all zones.</p>
+        
+        <!-- Hero Image Placeholder -->
+        <div class="hero-image-placeholder">
+          <div class="placeholder-number">1</div>
+          <i data-lucide="layers" class="placeholder-icon"></i>
+          <div>Services Overview Hero Image</div>
+          <small style="opacity: 0.7;">Professional laundry service scene showing multiple industries</small>
+        </div>
+
+        <div class="hero-cta-group">
+          <button class="hero-cta-button primary" onclick="scrollToSection('hotel-services')">
+            <i data-lucide="building"></i>
+            Explore Our Services
+          </button>
+          <button class="hero-cta-button secondary" onclick="window.location.href='../contact/'">
+            <i data-lucide="phone"></i>
+            Get a Quote
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Navigation -->
+    <nav class="services-nav" id="servicesNav">
+      <div class="services-nav-container">
+        <ul class="services-nav-list">
+          <li class="services-nav-item">
+            <a href="#hotel-services" class="services-nav-link active">
+              <i data-lucide="building" class="services-nav-icon"></i>
+              <span class="services-nav-text">Hotel Services</span>
+            </a>
+          </li>
+          <li class="services-nav-item">
+            <a href="#restaurant-services" class="services-nav-link">
+              <i data-lucide="utensils" class="services-nav-icon"></i>
+              <span class="services-nav-text">Restaurant Services</span>
+            </a>
+          </li>
+          <li class="services-nav-item">
+            <a href="#healthcare-services" class="services-nav-link">
+              <i data-lucide="heart" class="services-nav-icon"></i>
+              <span class="services-nav-text">Healthcare Services</span>
+            </a>
+          </li>
+          <li class="services-nav-item">
+            <a href="#gym-services" class="services-nav-link">
+              <i data-lucide="dumbbell" class="services-nav-icon"></i>
+              <span class="services-nav-text">Gym & Spa Services</span>
+            </a>
+          </li>
+          <li class="services-nav-item">
+            <a href="#specialty-services" class="services-nav-link">
+              <i data-lucide="star" class="services-nav-icon"></i>
+              <span class="services-nav-text">Specialty Services</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hotel Services Section -->
+    <section id="hotel-services" class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon hotel-icon">
+            <i data-lucide="building"></i>
+          </div>
+          <h2 class="service-category-title">Hotel Laundry Services</h2>
+          <p class="service-category-subtitle">Complete linen management solutions for hotels of all sizes, from boutique to 5-star establishments</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card hotel-card">
+            <div class="service-detail-icon">
+              <i data-lucide="bed"></i>
+            </div>
+            <h3 class="service-detail-title">Bed Linen Processing</h3>
+            <p class="service-detail-description">Professional cleaning and pressing of sheets, duvet covers, and pillowcases to 5-star hotel standards with crisp, luxury finishing.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> 200-1000 thread count expertise</li>
+              <li><i data-lucide="check"></i> Advanced stain removal treatment</li>
+              <li><i data-lucide="check"></i> Crisp, professional hotel finish</li>
+              <li><i data-lucide="check"></i> Luxury fabric preservation</li>
+            </ul>
+            <a href="../services/hotel-linen/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Hotel Linen Services
+            </a>
+          </div>
+          
+          <div class="service-detail-card hotel-card">
+            <div class="service-detail-icon">
+              <i data-lucide="shirt"></i>
+            </div>
+            <h3 class="service-detail-title">Bath Linen Services</h3>
+            <p class="service-detail-description">Fluffy, absorbent towels and bathrobes cleaned to perfection for ultimate guest comfort and luxury experience.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Superior softness retention</li>
+              <li><i data-lucide="check"></i> Maximum absorbency maintenance</li>
+              <li><i data-lucide="check"></i> Hospital-grade sanitization</li>
+              <li><i data-lucide="check"></i> Neat, professional folding</li>
+            </ul>
+            <a href="../services/hotel-linen/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Bath Linen Services
+            </a>
+          </div>
+          
+          <div class="service-detail-card hotel-card">
+            <div class="service-detail-icon">
+              <i data-lucide="table"></i>
+            </div>
+            <h3 class="service-detail-title">Restaurant & Banquet Linens</h3>
+            <p class="service-detail-description">Immaculate tablecloths, napkins, and banquet linens for your hotel restaurants and event spaces.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Stain-resistant treatment</li>
+              <li><i data-lucide="check"></i> Professional crisp pressing</li>
+              <li><i data-lucide="check"></i> Food-safe certified detergents</li>
+              <li><i data-lucide="check"></i> Custom folding for presentation</li>
+            </ul>
+            <a href="../services/hotel-linen/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Restaurant Linens
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restaurant Services Section -->
+    <section id="restaurant-services" class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon restaurant-icon">
+            <i data-lucide="utensils"></i>
+          </div>
+          <h2 class="service-category-title">Restaurant Laundry Services</h2>
+          <p class="service-category-subtitle">Specialized cleaning solutions for the unique needs of food service establishments, from cafes to Michelin-star restaurants</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card restaurant-card">
+            <div class="service-detail-icon">
+              <i data-lucide="chef-hat"></i>
+            </div>
+            <h3 class="service-detail-title">Chef Apparel & Uniforms</h3>
+            <p class="service-detail-description">Professional cleaning of chef coats, aprons, and kitchen uniforms with grease and stain removal expertise.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Advanced grease and stain removal</li>
+              <li><i data-lucide="check"></i> Food safety sanitization</li>
+              <li><i data-lucide="check"></i> Crisp professional pressing</li>
+              <li><i data-lucide="check"></i> Quick emergency turnaround</li>
+            </ul>
+            <a href="../services/restaurant-linen/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Restaurant Services
+            </a>
+          </div>
+          
+          <div class="service-detail-card restaurant-card">
+            <div class="service-detail-icon">
+              <i data-lucide="table"></i>
+            </div>
+            <h3 class="service-detail-title">Table Linens & Napery</h3>
+            <p class="service-detail-description">Daily cleaning of tablecloths, napkins, and placemats for impeccable dining presentation and guest experience.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Wine and food stain expertise</li>
+              <li><i data-lucide="check"></i> Professional pressing service</li>
+              <li><i data-lucide="check"></i> Consistent quality assurance</li>
+              <li><i data-lucide="check"></i> Flexible collection scheduling</li>
+            </ul>
+            <a href="../services/restaurant-linen/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Table Linens
+            </a>
+          </div>
+          
+          <div class="service-detail-card restaurant-card">
+            <div class="service-detail-icon">
+              <i data-lucide="bar-chart-3"></i>
+            </div>
+            <h3 class="service-detail-title">Bar Towels & Mats</h3>
+            <p class="service-detail-description">Specialized cleaning for bar towels, floor mats, and other bar-specific linens with liquor stain removal.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Liquor and syrup stain removal</li>
+              <li><i data-lucide="check"></i> Heavy-duty cleaning process</li>
+              <li><i data-lucide="check"></i> Advanced odor elimination</li>
+              <li><i data-lucide="check"></i> Non-slip treatment for mats</li>
+            </ul>
+            <a href="../services/restaurant-linen/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Bar Services
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Healthcare Services Section -->
+    <section id="healthcare-services" class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon healthcare-icon">
+            <i data-lucide="heart"></i>
+          </div>
+          <h2 class="service-category-title">Healthcare Laundry Services</h2>
+          <p class="service-category-subtitle">Hygienic and NHS-compliant laundry solutions for medical facilities, care homes, and healthcare providers</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card healthcare-card">
+            <div class="service-detail-icon">
+              <i data-lucide="stethoscope"></i>
+            </div>
+            <h3 class="service-detail-title">Medical Linens & Drapes</h3>
+            <p class="service-detail-description">Sterile processing of patient gowns, bed linens, and medical drapes with NHS compliance standards.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Full NHS compliance standards</li>
+              <li><i data-lucide="check"></i> Complete pathogen elimination</li>
+              <li><i data-lucide="check"></i> Separate processing areas</li>
+              <li><i data-lucide="check"></i> Fully trackable inventory</li>
+            </ul>
+            <a href="../services/healthcare-linen/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Healthcare Services
+            </a>
+          </div>
+          
+          <div class="service-detail-card healthcare-card">
+            <div class="service-detail-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3 class="service-detail-title">Staff Uniforms & Scrubs</h3>
+            <p class="service-detail-description">Professional cleaning of medical staff uniforms, scrubs, and healthcare apparel with hygiene focus.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> High-temperature washing</li>
+              <li><i data-lucide="check"></i> Medical-grade detergents</li>
+              <li><i data-lucide="check"></i> Color and fabric preservation</li>
+              <li><i data-lucide="check"></i> Individual hygienic packaging</li>
+            </ul>
+            <a href="../services/healthcare-linen/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Staff Uniforms
+            </a>
+          </div>
+          
+          <div class="service-detail-card healthcare-card">
+            <div class="service-detail-icon">
+              <i data-lucide="shield"></i>
+            </div>
+            <h3 class="service-detail-title">Infection Control Laundry</h3>
+            <p class="service-detail-description">Specialized processes for isolation ward linens and contaminated items with biohazard protocols.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Strict biohazard protocols</li>
+              <li><i data-lucide="check"></i> Secure double-bagging system</li>
+              <li><i data-lucide="check"></i> Complete documentation tracking</li>
+              <li><i data-lucide="check"></i> 24/7 emergency response</li>
+            </ul>
+            <a href="../services/healthcare-linen/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Infection Control
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gym & Spa Services Section -->
+    <section id="gym-services" class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon gym-icon">
+            <i data-lucide="dumbbell"></i>
+          </div>
+          <h2 class="service-category-title">Gym & Spa Laundry Services</h2>
+          <p class="service-category-subtitle">Fresh, hygienic linens for fitness and wellness facilities with high-volume capacity and luxury care</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card gym-card">
+            <div class="service-detail-icon">
+              <i data-lucide="shirt"></i>
+            </div>
+            <h3 class="service-detail-title">Gym Towel Services</h3>
+            <p class="service-detail-description">High-volume towel cleaning for fitness centers and gym facilities with advanced sweat and odor removal.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Advanced sweat removal technology</li>
+              <li><i data-lucide="check"></i> Antibacterial treatment process</li>
+              <li><i data-lucide="check"></i> Odor elimination expertise</li>
+              <li><i data-lucide="check"></i> High-absorption maintenance</li>
+            </ul>
+            <a href="../services/gym-spa/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Gym Services
+            </a>
+          </div>
+          
+          <div class="service-detail-card gym-card">
+            <div class="service-detail-icon">
+              <i data-lucide="spa"></i>
+            </div>
+            <h3 class="service-detail-title">Spa & Wellness Linens</h3>
+            <p class="service-detail-description">Luxurious treatment of robes, sheets, and towels for spa environments with premium fabric care.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Premium fabric care expertise</li>
+              <li><i data-lucide="check"></i> Essential oil-friendly detergents</li>
+              <li><i data-lucide="check"></i> Ultra-soft luxury finishing</li>
+              <li><i data-lucide="check"></i> White glove handling service</li>
+            </ul>
+            <a href="../services/gym-spa/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Spa Services
+            </a>
+          </div>
+          
+          <div class="service-detail-card gym-card">
+            <div class="service-detail-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3 class="service-detail-title">Staff & Instructor Apparel</h3>
+            <p class="service-detail-description">Professional cleaning of staff uniforms and instructor apparel for fitness and spa teams.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Sportswear fabric expertise</li>
+              <li><i data-lucide="check"></i> Advanced odor elimination</li>
+              <li><i data-lucide="check"></i> Elasticity and shape preservation</li>
+              <li><i data-lucide="check"></i> Quick service turnaround</li>
+            </ul>
+            <a href="../services/gym-spa/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Staff Uniforms
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialty Services Section -->
+    <section id="specialty-services" class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon specialty-icon">
+            <i data-lucide="star"></i>
+          </div>
+          <h2 class="service-category-title">Specialty Laundry Services</h2>
+          <p class="service-category-subtitle">Custom solutions for unique laundry requirements including events, emergencies, and specialized cleaning</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card specialty-card">
+            <div class="service-detail-icon">
+              <i data-lucide="calendar"></i>
+            </div>
+            <h3 class="service-detail-title">Event & Wedding Linens</h3>
+            <p class="service-detail-description">Specialized care for delicate event linens, wedding decorations, and celebration fabrics with white-glove service.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Delicate fabric expertise</li>
+              <li><i data-lucide="check"></i> Celebration stain treatment</li>
+              <li><i data-lucide="check"></i> Formal event pressing</li>
+              <li><i data-lucide="check"></i> Emergency service available</li>
+            </ul>
+            <a href="../services/specialty/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Event Services
+            </a>
+          </div>
+          
+          <div class="service-detail-card specialty-card">
+            <div class="service-detail-icon">
+              <i data-lucide="shield"></i>
+            </div>
+            <h3 class="service-detail-title">Fire & Flood Restoration</h3>
+            <p class="service-detail-description">Emergency cleaning and restoration for smoke, fire, or water damage with insurance documentation support.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> 24/7 emergency response team</li>
+              <li><i data-lucide="check"></i> Advanced smoke odor elimination</li>
+              <li><i data-lucide="check"></i> Professional water damage restoration</li>
+              <li><i data-lucide="check"></i> Insurance claim documentation</li>
+            </ul>
+            <a href="../services/specialty/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Restoration
+            </a>
+          </div>
+          
+          <div class="service-detail-card specialty-card">
+            <div class="service-detail-icon">
+              <i data-lucide="package"></i>
+            </div>
+            <h3 class="service-detail-title">Linen Rental & Hire</h3>
+            <p class="service-detail-description">Complete linen rental solutions with regular cleaning service included - no capital investment required.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Premium quality rental linens</li>
+              <li><i data-lucide="check"></i> Scheduled replacement cycles</li>
+              <li><i data-lucide="check"></i> No capital investment needed</li>
+              <li><i data-lucide="check"></i> Custom inventory management</li>
+            </ul>
+            <a href="../services/specialty/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Rental Services
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links to Other Pages -->
+    <section class="quick-links-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Explore More</h2>
+          <p class="section-subtitle">Discover our complete range of services and solutions</p>
+        </div>
+        
+        <div class="quick-links-grid">
+          <a href="../coverage-map/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="map"></i>
+            </div>
+            <h3 class="quick-link-title">Coverage Areas</h3>
+            <p class="quick-link-description">See all locations we serve across London and surrounding areas</p>
+          </a>
+          
+          <a href="../industries/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="briefcase"></i>
+            </div>
+            <h3 class="quick-link-title">Industries</h3>
+            <p class="quick-link-description">Learn about our specialized solutions for different business sectors</p>
+          </a>
+          
+          <a href="../sustainability/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="leaf"></i>
+            </div>
+            <h3 class="quick-link-title">Sustainability</h3>
+            <p class="quick-link-description">Discover our eco-friendly processes and water-saving technology</p>
+          </a>
+          
+          <a href="../about/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="award"></i>
+            </div>
+            <h3 class="quick-link-title">About Us</h3>
+            <p class="quick-link-description">Learn about our company, certifications, and quality standards</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Ready to Transform Your Laundry Operations?</h2>
+        <p>Join hundreds of London businesses who trust us with their laundry needs. Get a free, no-obligation quote today.</p>
+        <div class="cta-buttons">
+          <a href="../contact/" class="cta-button primary">
+            <i data-lucide="phone"></i>
+            Get a Free Quote
+          </a>
+          <a href="tel:+442071234567" class="cta-button secondary">
+            <i data-lucide="phone-call"></i>
+            Call Us Now
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Footer Container -->
+  <div id="footer"></div>
+  
+  <!-- WhatsApp Floating Button -->
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JavaScript -->
+  <script>
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      initServicesNavigation();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+
+    // Load header and footer components
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+              }
+            }, 100);
+          }
+        })
+        .catch(error => console.error('Error loading header:', error));
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          }
+        })
+        .catch(error => console.error('Error loading footer:', error));
+    }
+
+    // Services navigation functionality
+    function initServicesNavigation() {
+      const servicesNav = document.getElementById('servicesNav');
+      const navLinks = document.querySelectorAll('.services-nav-link');
+      
+      // Transform nav on scroll
+      function handleNavTransform() {
+        const scrollPosition = window.scrollY;
+        if (scrollPosition > 300) {
+          servicesNav.classList.add('scrolled');
+        } else {
+          servicesNav.classList.remove('scrolled');
+        }
+      }
+      
+      // Update active nav link
+      function updateActiveNavLink() {
+        const sections = document.querySelectorAll('.service-category-section');
+        let currentSection = '';
+        
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 200;
+          const sectionHeight = section.clientHeight;
+          if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+            currentSection = section.getAttribute('id');
+          }
+        });
+        
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+      
+      // Add scroll event listeners
+      window.addEventListener('scroll', function() {
+        handleNavTransform();
+        updateActiveNavLink();
+      });
+      
+      // Smooth scroll for nav links
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetSection = document.querySelector(targetId);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    // Scroll to section function
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // WhatsApp function
+    function handleWhatsAppClick() {
+      const phoneNumber = "442071234567";
+      const message = "Hi, I'm interested in your laundry services. Can you provide more information about your service options?";
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+  </script>
+</body>
+</html>

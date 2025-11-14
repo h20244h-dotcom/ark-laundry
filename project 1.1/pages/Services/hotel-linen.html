@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Linen Services - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional hotel linen services including sheets, towels, and bathrobes for luxury hotels across London. 5-star standards with 24/7 service.">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../assets/style.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    /* Hotel Service Theme */
+    :root {
+      --service-hotel: #dc2626;
+      --service-hotel-light: rgba(220, 38, 38, 0.1);
+      --service-hotel-lighter: rgba(220, 38, 38, 0.05);
+    }
+
+    .hotel-service-page {
+      background: 
+        linear-gradient(90deg, transparent 99%, var(--service-hotel-lighter) 99%) 0 0 / 60px 60px,
+        linear-gradient(0deg, transparent 99%, var(--service-hotel-lighter) 99%) 0 0 / 60px 60px;
+      background-color: white;
+    }
+
+    /* Hero Section */
+    .hotel-hero {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.9) 0%, rgba(220, 38, 38, 0.7) 100%);
+      color: white;
+      padding: 10rem 0 6rem;
+      text-align: center;
+      margin-top: 97px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hotel-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, transparent 99%, rgba(255,255,255,0.05) 99%) 0 0 / 100px 100px,
+        linear-gradient(0deg, transparent 99%, rgba(255,255,255,0.05) 99%) 0 0 / 100px 100px;
+      pointer-events: none;
+    }
+
+    .hotel-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hotel-hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Image Placeholder */
+    .image-placeholder {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 3rem;
+      margin: 2rem auto;
+      max-width: 800px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .placeholder-number {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      background: white;
+      color: var(--service-hotel);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .placeholder-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+
+    /* Hero CTA Buttons */
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero-cta-button {
+      padding: 1.25rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .hero-cta-button.primary {
+      background: white;
+      color: var(--service-hotel);
+    }
+    
+    .hero-cta-button.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .hero-cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Service Stats */
+    .service-stats {
+      padding: 4rem 0;
+      background: var(--service-hotel-lighter);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid var(--service-hotel);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--service-hotel);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* Service Features */
+    .services-section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .services-section:nth-child(even) {
+      background: var(--service-hotel-lighter);
+    }
+
+    .services-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, transparent 99%, var(--service-hotel-lighter) 99%) 0 0 / 50px 50px,
+        linear-gradient(0deg, transparent 99%, var(--service-hotel-lighter) 99%) 0 0 / 50px 50px;
+      pointer-events: none;
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-item {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .feature-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--service-hotel);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .feature-icon-wrapper {
+      width: 70px;
+      height: 70px;
+      background: var(--service-hotel-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--service-hotel);
+    }
+
+    .feature-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .feature-description {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Process Section */
+    .process-section {
+      padding: 6rem 0;
+      background: white;
+    }
+
+    .process-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      max-width: 1000px;
+      margin: 4rem auto 0;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--service-hotel);
+      z-index: 1;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .process-step-number {
+      width: 80px;
+      height: 80px;
+      background: var(--service-hotel);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 1.5rem;
+    }
+
+    .process-step-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .process-step-description {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--service-hotel), #ef4444);
+      color: white;
+      padding: 5rem 0;
+      text-align: center;
+    }
+    
+    .cta-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .cta-section p {
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.125rem;
+      transition: all 0.3s ease;
+    }
+    
+    .cta-button.primary {
+      background: white;
+      color: var(--service-hotel);
+    }
+    
+    .cta-button.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Quick Links */
+    .quick-links-section {
+      padding: 4rem 0;
+      background: var(--background-light);
+    }
+
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .quick-link-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .quick-link-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .quick-link-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--service-hotel-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: var(--service-hotel);
+    }
+
+    .quick-link-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+
+    .quick-link-description {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hotel-hero h1 {
+        font-size: 3rem;
+      }
+      
+      .process-steps {
+        flex-direction: column;
+        gap: 3rem;
+      }
+      
+      .process-steps::before {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hotel-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hotel-hero p {
+        font-size: 1.125rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cta-button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+      
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .hero-cta-button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+
+      .quick-links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="hotel-service-page">
+  
+  <!-- Header Container -->
+  <div id="header"></div>
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="hotel-hero">
+      <div class="container">
+        <div class="hero-badge">
+          <i data-lucide="building"></i>
+          <span>5-Star Hotel Standards</span>
+        </div>
+        <h1>Premium Hotel Linen Services</h1>
+        <p>Luxury linen processing with white glove service for London's finest hotels. ISO 9001:2015 certified quality that exceeds 5-star standards. Complete linen management including sheets, towels, bathrobes, and specialty linens with 24/7 collection & delivery.</p>
+        
+        <!-- Hero Image Placeholder -->
+        <div class="image-placeholder">
+          <div class="placeholder-number">1</div>
+          <i data-lucide="hotel" class="placeholder-icon"></i>
+          <div>Luxury Hotel Linen Service Scene</div>
+          <small style="opacity: 0.7;">Professional hotel laundry service in action</small>
+        </div>
+
+        <div class="hero-cta-group">
+          <button class="hero-cta-button primary" onclick="scrollToSection('service-features')">
+            <i data-lucide="bed"></i>
+            Explore Services
+          </button>
+          <button class="hero-cta-button secondary" onclick="window.location.href='../contact/'">
+            <i data-lucide="phone"></i>
+            Get Hotel Quote
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hotel Service Stats -->
+    <section class="service-stats">
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Hotels Served</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Service</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Satisfaction</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Features -->
+    <section id="service-features" class="services-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">5-Star Hotel Linen Management</h2>
+          <p class="section-subtitle">White glove service trusted by London's luxury hotels</p>
+        </div>
+        
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="bed"></i>
+            </div>
+            <h3 class="feature-title">Luxury Bed Linen</h3>
+            <p class="feature-description">Premium processing of Egyptian cotton sheets, high thread-count pillowcases, duvet covers, and mattress protectors. Our specialized cleaning preserves fabric integrity while ensuring absolute freshness and hygiene that meets 5-star hotel standards.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="droplet"></i>
+            </div>
+            <h3 class="feature-title">Towels & Bathrobes</h3>
+            <p class="feature-description">Spa-quality processing for bath towels, hand towels, face cloths, and luxury bathrobes. Our advanced softening techniques deliver cloud-soft, fluffy results with superior absorbency that guests expect from luxury accommodations.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <h3 class="feature-title">Specialty Linens</h3>
+            <p class="feature-description">Expert care for table linens, banquet cloths, napkins, spa treatment linens, and decorative fabrics. Advanced stain removal and pressing ensures every piece meets the highest presentation standards.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="clock"></i>
+            </div>
+            <h3 class="feature-title">24/7 Service</h3>
+            <p class="feature-description">Round-the-clock collection and delivery with dedicated account management. Flexible scheduling accommodates peak occupancy periods, events, and emergency requirements to ensure uninterrupted service.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="award"></i>
+            </div>
+            <h3 class="feature-title">Quality Guarantee</h3>
+            <p class="feature-description">ISO 9001:2015 certified processes with multi-point quality control. Every item inspected for stains, damage, and freshness. 100% satisfaction guaranteed - we'll re-clean for free if standards aren't met.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="trending-down"></i>
+            </div>
+            <h3 class="feature-title">Volume Pricing</h3>
+            <p class="feature-description">Competitive pricing with volume discounts for larger operations. Transparent pricing structure with no hidden fees. Customized packages for boutique hotels to large hotel chains.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="shield-check"></i>
+            </div>
+            <h3 class="feature-title">Inventory Tracking</h3>
+            <p class="feature-description">Advanced RFID tracking system provides real-time visibility of your linen inventory. Automated alerts for low stock levels and detailed reporting to optimize your linen management.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="leaf"></i>
+            </div>
+            <h3 class="feature-title">Eco-Friendly</h3>
+            <p class="feature-description">Sustainable cleaning with 40% water savings and biodegradable detergents. Renewable energy powered facilities and carbon-neutral delivery fleet align with environmental sustainability goals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hotel Process -->
+    <section class="process-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Our Hotel Linen Process</h2>
+          <p class="section-subtitle">How we deliver 5-star quality for your hotel every time</p>
+        </div>
+        
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="process-step-number">1</div>
+            <h3 class="process-step-title">Scheduled Collection</h3>
+            <p class="process-step-description">We collect soiled linens at times that work around your hotel operations and guest schedules.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">2</div>
+            <h3 class="process-step-title">Quality Inspection</h3>
+            <p class="process-step-description">Each item is inspected for stains, damage, and special care requirements before processing.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">3</div>
+            <h3 class="process-step-title">Luxury Cleaning</h3>
+            <p class="process-step-description">Specialized cleaning processes using premium detergents that preserve fabric quality and softness.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">4</div>
+            <h3 class="process-step-title">Professional Finishing</h3>
+            <p class="process-step-description">Crisp pressing, careful folding, and quality checks ensure every piece meets 5-star standards.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">5</div>
+            <h3 class="process-step-title">Timely Delivery</h3>
+            <p class="process-step-description">Fresh, clean linens delivered back to your hotel on your schedule, ready for guest use.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="services-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Why Hotels Trust Us</h2>
+          <p class="section-subtitle">Industry-leading service since 2009</p>
+        </div>
+        
+        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="certificate"></i>
+            </div>
+            <h3 class="feature-title">15+ Years Experience</h3>
+            <p class="feature-description">Serving London's finest hotels since 2009. Proven track record with luxury brands including 5-star hotels and boutique properties across the city.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="users"></i>
+            </div>
+            <h3 class="feature-title">200+ Hotel Partners</h3>
+            <p class="feature-description">Trusted by major hotel chains and independent luxury properties. From 10-room boutique hotels to 300+ room properties, we scale to meet your needs.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="truck"></i>
+            </div>
+            <h3 class="feature-title">London-Wide Coverage</h3>
+            <p class="feature-description">Service coverage across all London boroughs with dedicated routes. Multiple daily collections available for high-volume properties.</p>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="headphones"></i>
+            </div>
+            <h3 class="feature-title">Dedicated Support</h3>
+            <p class="feature-description">Personal account manager available 24/7. Direct phone line for urgent requests and immediate support when you need it most.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Explore More Services</h2>
+          <p class="section-subtitle">Discover our complete range of hospitality solutions</p>
+        </div>
+        
+        <div class="quick-links-grid">
+          <a href="../restaurant-linen/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="utensils"></i>
+            </div>
+            <h3 class="quick-link-title">Restaurant Services</h3>
+            <p class="quick-link-description">Table linens, chef apparel, and restaurant textiles for your hotel dining</p>
+          </a>
+          
+          <a href="../coverage-map/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="map"></i>
+            </div>
+            <h3 class="quick-link-title">Coverage Areas</h3>
+            <p class="quick-link-description">See all London locations we serve with 24/7 collection and delivery</p>
+          </a>
+          
+          <a href="../sustainability/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="leaf"></i>
+            </div>
+            <h3 class="quick-link-title">Sustainability</h3>
+            <p class="quick-link-description">Learn about our eco-friendly processes and environmental commitment</p>
+          </a>
+          
+          <a href="../services/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="layers"></i>
+            </div>
+            <h3 class="quick-link-title">All Services</h3>
+            <p class="quick-link-description">Browse our complete range of commercial laundry solutions</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Ready to Elevate Your Hotel's Linen Service?</h2>
+        <p>Join London's premier hotels who trust us with their luxury linen needs. Get a customized quote today.</p>
+        <div class="cta-buttons">
+          <a href="../contact/" class="cta-button primary">
+            <i data-lucide="phone"></i>
+            Get Hotel Quote
+          </a>
+          <a href="tel:+442071234567" class="cta-button secondary">
+            <i data-lucide="phone-call"></i>
+            Call Hotel Specialist
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Footer Container -->
+  <div id="footer"></div>
+  
+  <!-- WhatsApp Floating Button -->
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+
+    // Load header and footer components
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+              }
+            }, 100);
+          }
+        })
+        .catch(error => console.error('Error loading header:', error));
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          }
+        })
+        .catch(error => console.error('Error loading footer:', error));
+    }
+
+    // Scroll to section function
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // WhatsApp function
+    function handleWhatsAppClick() {
+      const phoneNumber = "442071234567";
+      const message = "Hi, I'm interested in your hotel linen services. Can you provide more information and pricing for my hotel?";
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Industry insights, tips, and news from the commercial laundry sector.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --light: #f8fafc;
+      --dark: #1e293b;
+      --gray: #64748b;
+      --success: #10b981;
+    }
+    
+    /* Blog Hero Section */
+    .blog-hero {
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.9) 0%, rgba(59, 130, 246, 0.8) 100%), url('https://images.unsplash.com/photo-1582735689365-67f6c8daceda?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover;
+      color: white;
+      padding: 10rem 0 6rem;
+      text-align: center;
+      margin-top: 97px;
+    }
+    
+    .blog-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+    
+    .blog-hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    
+    /* Blog Content Section */
+    .blog-content {
+      padding: 5rem 0;
+    }
+    
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    
+    .blog-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+    
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+    
+    .card-image {
+      height: 200px;
+      background-color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .image-placeholder {
+      color: var(--gray);
+      font-size: 14px;
+      text-align: center;
+    }
+    
+    .image-number {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--primary);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .card-content {
+      padding: 25px;
+    }
+    
+    .card-category {
+      display: inline-block;
+      background: var(--light);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+    
+    .card-excerpt {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 15px;
+    }
+    
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    
+    .card-link:hover {
+      color: var(--primary-dark);
+    }
+    
+    /* Featured Post */
+    .featured-post {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 60px;
+    }
+    
+    .featured-content {
+      padding: 40px;
+    }
+    
+    .featured-badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .featured-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+    
+    .featured-excerpt {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+    
+    .btn-primary-custom {
+      background: var(--primary);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary-custom:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    /* Categories Section */
+    .categories-section {
+      background: var(--light);
+      padding: 80px 0;
+    }
+    
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .category-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .category-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      color: var(--primary);
+    }
+    
+    .category-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    
+    .category-count {
+      color: var(--gray);
+      font-size: 14px;
+    }
+    
+    /* Newsletter Section */
+    .newsletter-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .newsletter-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .newsletter-subtitle {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+    
+    .newsletter-form {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .form-control-custom {
+      padding: 15px 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+    
+    .btn-newsletter {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-newsletter:hover {
+      background: #e69500;
+      transform: translateY(-2px);
+    }
+    
+    /* Blog Navigation */
+    .blog-nav {
+      background: var(--light);
+      padding: 2rem 0;
+      position: sticky;
+      top: 97px;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .blog-nav-list {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .blog-nav-item {
+      margin: 0;
+    }
+    
+    .blog-nav-link {
+      color: var(--gray);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+    
+    .blog-nav-link:hover,
+    .blog-nav-link.active {
+      color: var(--primary);
+      background: white;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.1);
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .blog-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .featured-title {
+        font-size: 1.5rem;
+      }
+      
+      .newsletter-title {
+        font-size: 2rem;
+      }
+      
+      .blog-nav-list {
+        gap: 1rem;
+      }
+      
+      .blog-nav-link {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div id="header"></div>
+  
+  <main>
+    <!-- Blog Hero Section -->
+    <section class="blog-hero">
+      <div class="container">
+        <div class="hero-badge">
+          <i data-lucide="book-open"></i>
+          <span>Insights & Resources</span>
+        </div>
+        <h1>Laundry Industry Blog</h1>
+        <p>Expert insights, tips, and news from London's leading commercial laundry service.</p>
+        <a href="#featured" class="btn btn-light btn-lg mt-3">Read Latest Articles</a>
+      </div>
+    </section>
+
+    <!-- Blog Navigation -->
+    <section class="blog-nav">
+      <div class="container">
+        <ul class="blog-nav-list">
+          <li class="blog-nav-item">
+            <a href="#all" class="blog-nav-link active">
+              <i data-lucide="grid" class="services-nav-icon"></i>
+              <span>All Articles</span>
+            </a>
+          </li>
+          <li class="blog-nav-item">
+            <a href="#industry" class="blog-nav-link">
+              <i data-lucide="trending-up" class="services-nav-icon"></i>
+              <span>Industry News</span>
+            </a>
+          </li>
+          <li class="blog-nav-item">
+            <a href="#tips" class="blog-nav-link">
+              <i data-lucide="lightbulb" class="services-nav-icon"></i>
+              <span>Tips & Tricks</span>
+            </a>
+          </li>
+          <li class="blog-nav-item">
+            <a href="#sustainability" class="blog-nav-link">
+              <i data-lucide="leaf" class="services-nav-icon"></i>
+              <span>Sustainability</span>
+            </a>
+          </li>
+          <li class="blog-nav-item">
+            <a href="#case-studies" class="blog-nav-link">
+              <i data-lucide="file-text" class="services-nav-icon"></i>
+              <span>Case Studies</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Blog Content Section -->
+    <section class="blog-content">
+      <div class="container">
+        <!-- Featured Post -->
+        <div id="featured" class="featured-post">
+          <div class="row g-0">
+            <div class="col-md-6">
+              <div class="card-image" style="height: 100%; min-height: 300px;">
+                <div class="image-number">F</div>
+                <div class="image-placeholder">
+                  <i data-lucide="image" width="64" height="64"></i>
+                  <p>Featured Image to be added</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="featured-content">
+                <span class="featured-badge">Featured Article</span>
+                <h2 class="featured-title">The Future of Commercial Laundry: Technology & Sustainability</h2>
+                <p class="featured-excerpt">Explore how smart appliances, AI, and sustainable technologies are revolutionizing the commercial laundry industry and what it means for your business operations.</p>
+                <div class="card-meta">
+                  <div class="meta-item">
+                    <i data-lucide="calendar" width="16" height="16"></i>
+                    <span>March 15, 2023</span>
+                  </div>
+                  <div class="meta-item">
+                    <i data-lucide="clock" width="16" height="16"></i>
+                    <span>8 min read</span>
+                  </div>
+                </div>
+                <a href="#" class="btn btn-primary-custom">Read Full Article</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mb-5">
+          <h2 class="h1 mb-3">Latest Articles</h2>
+          <p class="lead text-muted">Stay informed with our expert advice and industry knowledge</p>
+        </div>
+        
+        <div class="blog-grid">
+          <!-- Blog Card 1 -->
+          <div class="blog-card">
+            <div class="card-image">
+              <div class="image-number">1</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Image to be added</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Industry News</span>
+              <h3 class="card-title">How Automation is Changing Commercial Laundry Operations</h3>
+              <p class="card-excerpt">Discover the latest advancements in laundry automation and how they're improving efficiency and reducing costs for businesses.</p>
+              <div class="card-meta">
+                <div class="meta-item">
+                  <i data-lucide="calendar" width="16" height="16"></i>
+                  <span>March 10, 2023</span>
+                </div>
+                <div class="meta-item">
+                  <i data-lucide="clock" width="16" height="16"></i>
+                  <span>5 min read</span>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read More
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Blog Card 2 -->
+          <div class="blog-card">
+            <div class="card-image">
+              <div class="image-number">2</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Image to be added</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Tips & Tricks</span>
+              <h3 class="card-title">5 Ways to Extend the Lifespan of Your Commercial Linens</h3>
+              <p class="card-excerpt">Professional techniques for maintaining the quality and longevity of your hotel, restaurant, or healthcare linens.</p>
+              <div class="card-meta">
+                <div class="meta-item">
+                  <i data-lucide="calendar" width="16" height="16"></i>
+                  <span>March 5, 2023</span>
+                </div>
+                <div class="meta-item">
+                  <i data-lucide="clock" width="16" height="16"></i>
+                  <span>7 min read</span>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read More
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Blog Card 3 -->
+          <div class="blog-card">
+            <div class="card-image">
+              <div class="image-number">3</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Image to be added</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Sustainability</span>
+              <h3 class="card-title">Eco-Friendly Laundry Practices for Commercial Businesses</h3>
+              <p class="card-excerpt">Learn how to reduce your environmental impact while maintaining high cleaning standards in your laundry operations.</p>
+              <div class="card-meta">
+                <div class="meta-item">
+                  <i data-lucide="calendar" width="16" height="16"></i>
+                  <span>February 28, 2023</span>
+                </div>
+                <div class="meta-item">
+                  <i data-lucide="clock" width="16" height="16"></i>
+                  <span>6 min read</span>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read More
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Blog Card 4 -->
+          <div class="blog-card">
+            <div class="card-image">
+              <div class="image-number">4</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Image to be added</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Case Study</span>
+              <h3 class="card-title">How We Helped a London Hotel Reduce Laundry Costs by 30%</h3>
+              <p class="card-excerpt">A detailed case study on implementing efficient laundry processes that significantly reduced operational costs.</p>
+              <div class="card-meta">
+                <div class="meta-item">
+                  <i data-lucide="calendar" width="16" height="16"></i>
+                  <span>February 20, 2023</span>
+                </div>
+                <div class="meta-item">
+                  <i data-lucide="clock" width="16" height="16"></i>
+                  <span>10 min read</span>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read More
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Blog Card 5 -->
+          <div class="blog-card">
+            <div class="card-image">
+              <div class="image-number">5</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Image to be added</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Industry News</span>
+              <h3 class="card-title">New Regulations for Healthcare Laundry: What You Need to Know</h3>
+              <p class="card-excerpt">Stay compliant with the latest NHS and healthcare laundry regulations and best practices.</p>
+              <div class="card-meta">
+                <div class="meta-item">
+                  <i data-lucide="calendar" width="16" height="16"></i>
+                  <span>February 15, 2023</span>
+                </div>
+                <div class="meta-item">
+                  <i data-lucide="clock" width="16" height="16"></i>
+                  <span>8 min read</span>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read More
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Blog Card 6 -->
+          <div class="blog-card">
+            <div class="card-image">
+              <div class="image-number">6</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Image to be added</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Tips & Tricks</span>
+              <h3 class="card-title">Stain Removal Guide for Common Restaurant Spills</h3>
+              <p class="card-excerpt">Professional techniques for removing wine, grease, and food stains from table linens and uniforms.</p>
+              <div class="card-meta">
+                <div class="meta-item">
+                  <i data-lucide="calendar" width="16" height="16"></i>
+                  <span>February 10, 2023</span>
+                </div>
+                <div class="meta-item">
+                  <i data-lucide="clock" width="16" height="16"></i>
+                  <span>5 min read</span>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read More
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mt-5">
+          <a href="#" class="btn btn-outline-primary btn-lg">View All Articles</a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="categories-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="h1 mb-3">Browse by Category</h2>
+          <p class="lead text-muted">Find articles on specific topics that interest you</p>
+        </div>
+        
+        <div class="categories-grid">
+          <div class="category-card">
+            <div class="category-icon">
+              <i data-lucide="trending-up"></i>
+            </div>
+            <h3 class="category-name">Industry News</h3>
+            <div class="category-count">12 Articles</div>
+          </div>
+          
+          <div class="category-card">
+            <div class="category-icon">
+              <i data-lucide="lightbulb"></i>
+            </div>
+            <h3 class="category-name">Tips & Tricks</h3>
+            <div class="category-count">18 Articles</div>
+          </div>
+          
+          <div class="category-card">
+            <div class="category-icon">
+              <i data-lucide="leaf"></i>
+            </div>
+            <h3 class="category-name">Sustainability</h3>
+            <div class="category-count">9 Articles</div>
+          </div>
+          
+          <div class="category-card">
+            <div class="category-icon">
+              <i data-lucide="file-text"></i>
+            </div>
+            <h3 class="category-name">Case Studies</h3>
+            <div class="category-count">7 Articles</div>
+          </div>
+          
+          <div class="category-card">
+            <div class="category-icon">
+              <i data-lucide="settings"></i>
+            </div>
+            <h3 class="category-name">Equipment Guide</h3>
+            <div class="category-count">6 Articles</div>
+          </div>
+          
+          <div class="category-card">
+            <div class="category-icon">
+              <i data-lucide="dollar-sign"></i>
+            </div>
+            <h3 class="category-name">Cost Savings</h3>
+            <div class="category-count">8 Articles</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+      <div class="container">
+        <h2 class="newsletter-title">Stay Updated</h2>
+        <p class="newsletter-subtitle">Subscribe to our newsletter for the latest industry insights, tips, and exclusive content.</p>
+        
+        <div class="newsletter-form">
+          <div class="input-group mb-3">
+            <input type="email" class="form-control form-control-custom" placeholder="Enter your email address">
+            <button class="btn btn-newsletter" type="button">Subscribe</button>
+          </div>
+          <p class="small">We respect your privacy. Unsubscribe at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency-service-section">
+      <div class="section-container">
+        <div class="emergency-service-content">
+          <div class="emergency-icon-wrapper">
+            <i data-lucide="phone"></i>
+          </div>
+          <div class="emergency-text">
+            <h3 class="emergency-title">Need More Information?</h3>
+            <p class="emergency-description">Contact us today and speak with one of our team members.</p>
+          </div>
+          <div class="emergency-actions">
+            <a href="tel:+442071234567" class="emergency-call-button">
+              <i data-lucide="phone"></i>
+              Call Now
+            </a>
+            <button class="emergency-whatsapp-button" onclick="handleWhatsAppClick()">
+              <i data-lucide="message-circle"></i>
+              WhatsApp Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer"></div>
+  
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/script.js"></script>
+  
+  <script>
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              initMegaMenus();
+              initMobileMenu();
+              initCoverageTabs();
+              if (typeof lucide !== 'undefined') lucide.createIcons();
+            }, 100);
+          }
+        });
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        });
+    }
+    
+    // Update active nav link on scroll
+    function updateActiveNavLink() {
+      const sections = document.querySelectorAll('.blog-nav-link');
+      const scrollPosition = window.scrollY;
+      
+      // For demo purposes, we'll just highlight the first section
+      // In a real implementation, you would calculate which section is in view
+      sections.forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      // Add active class to "All Articles" for demo
+      document.querySelector('.blog-nav-link[href="#all"]').classList.add('active');
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      setTimeout(() => initOffcanvasListeners(), 500);
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      
+      // Add scroll event listener for nav highlighting
+      window.addEventListener('scroll', updateActiveNavLink);
+    });
+  </script>
+</body>
+</html>

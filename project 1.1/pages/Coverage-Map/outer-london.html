@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Outer London Areas - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium laundry services for Outer London areas including Oxford, Reading, Brighton, Guildford, Slough, Cambridge and surrounding home counties.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="coverage-map.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    /* Outer London Theme */
+    .outer-london-theme {
+      background: 
+        linear-gradient(90deg, transparent 99%, rgba(139, 92, 246, 0.05) 99%) 0 0 / 50px 50px,
+        linear-gradient(0deg, transparent 99%, rgba(139, 92, 246, 0.05) 99%) 0 0 / 50px 50px;
+      background-color: white;
+    }
+
+    /* Borough cards grid */
+    .boroughs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .borough-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border: 1px solid #f1f5f9;
+      transition: transform 0.2s ease;
+    }
+
+    .borough-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .borough-card i {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 1rem;
+      color: #7c3aed;
+    }
+
+    /* Community Focus Section */
+    .community-section {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      text-align: center;
+    }
+
+    /* Service Areas Visual */
+    .areas-visual {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .area-tag {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      border: 2px solid #e2e8f0;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .area-tag.primary {
+      background: #7c3aed;
+      color: white;
+      border-color: #7c3aed;
+    }
+  </style>
+</head>
+<body class="coverage-page-body outer-london-theme">
+  
+  <div id="header"></div>
+  
+  <main>
+    <!-- OUTER LONDON HERO -->
+    <section class="hero-section enhanced-hero outer-london-hero">
+      <div class="hero-background-lines"></div>
+      <div class="hero-content" style="max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 2;">
+        <div class="hero-badge">
+          <i data-lucide="map-pin"></i>
+          <span>Outer London & Home Counties</span>
+        </div>
+        <h1 class="hero-headline active">Extending Excellence to Outer London</h1>
+        <p class="hero-subheadline">Reliable premium laundry services for Outer London communities, suburban businesses, and home counties including Oxford, Reading, Brighton, Guildford, Slough, and Cambridge.</p>
+        
+        <!-- HERO IMAGE PLACEHOLDER - OUTER LONDON SCENE -->
+        <div class="image-placeholder">
+          <div class="placeholder-number">1</div>
+          <i data-lucide="home" class="placeholder-icon"></i>
+          <span style="margin-left: 0.5rem; color: #64748b;">Outer London Community Scene</span>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="location-filters">
+          <input type="text" id="locationSearch" placeholder="Search Outer London locations..." class="search-input">
+          <select id="areaFilter" class="area-filter" style="display: none;">
+            <option value="outer-london" selected>Outer London Areas</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTER LONDON STATS -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="arrow-down"></i>
+      </div>
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Outer London Towns</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">50mi</div>
+            <div class="stat-label">Coverage Radius</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">Flexible</div>
+            <div class="stat-label">Scheduling Options</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Regional Support</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY AREAS WE SERVE -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="map-pinned"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Key Areas We Serve</h2>
+          <p class="section-subtitle">Comprehensive coverage across Outer London and surrounding home counties</p>
+        </div>
+        
+        <div class="areas-visual">
+          <div class="area-tag primary">Oxford</div>
+          <div class="area-tag primary">Reading</div>
+          <div class="area-tag primary">Brighton</div>
+          <div class="area-tag primary">Guildford</div>
+          <div class="area-tag primary">Slough</div>
+          <div class="area-tag primary">Cambridge</div>
+          <div class="area-tag">Milton Keynes</div>
+          <div class="area-tag">Watford</div>
+          <div class="area-tag">St Albans</div>
+          <div class="area-tag">Chelmsford</div>
+          <div class="area-tag">Basildon</div>
+          <div class="area-tag">Maidstone</div>
+        </div>
+
+        <!-- OUTER LONDON MAP PLACEHOLDER -->
+        <div class="image-placeholder map-placeholder" style="margin-top: 2rem;">
+          <div class="placeholder-number">2</div>
+          <i data-lucide="map" class="placeholder-icon"></i>
+          <span style="margin-left: 0.5rem; color: #64748b;">Outer London Coverage Map</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY FOCUS -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="users"></i>
+      </div>
+      <div class="section-container">
+        <div class="community-section">
+          <i data-lucide="heart" style="width: 48px; height: 48px; color: #7c3aed; margin-bottom: 1rem;"></i>
+          <h2>Serving Local Communities</h2>
+          <p style="max-width: 600px; margin: 0 auto; color: #64748b;">
+            We're proud to support Outer London's local businesses, family-run establishments, and growing communities 
+            with the same premium laundry service that London's finest hotels trust.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTER LONDON BOROUGHS -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="building-2"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Outer London Boroughs & Districts</h2>
+          <p class="section-subtitle">Reliable service across all major Outer London areas</p>
+        </div>
+        
+        <div class="boroughs-grid">
+          <div class="borough-card">
+            <i data-lucide="university"></i>
+            <h4>Oxford & Surrounding</h4>
+            <p>University colleges, hotels, and local businesses</p>
+          </div>
+          <div class="borough-card">
+            <i data-lucide="briefcase"></i>
+            <h4>Reading & Business Parks</h4>
+            <p>Corporate offices and commercial establishments</p>
+          </div>
+          <div class="borough-card">
+            <i data-lucide="umbrella"></i>
+            <h4>Brighton & Coastal</h4>
+            <p>Seaside hotels and hospitality venues</p>
+          </div>
+          <div class="borough-card">
+            <i data-lucide="graduation-cap"></i>
+            <h4>Cambridge & Academic</h4>
+            <p>Educational institutions and research centers</p>
+          </div>
+          <div class="borough-card">
+            <i data-lucide="factory"></i>
+            <h4>Slough & Industrial</h4>
+            <p>Manufacturing and industrial laundry needs</p>
+          </div>
+          <div class="borough-card">
+            <i data-lucide="shopping-bag"></i>
+            <h4>Guildford & Retail</h4>
+            <p>Shopping centers and retail establishments</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE BENEFITS -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="check-circle"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Why Choose Us for Outer London?</h2>
+          <p class="section-subtitle">Tailored solutions for suburban and regional businesses</p>
+        </div>
+        
+        <div class="service-highlights">
+          <div class="highlight-card">
+            <i data-lucide="truck" class="highlight-icon"></i>
+            <h4>Extended Routes</h4>
+            <p>Regular scheduled collections across all outer areas</p>
+          </div>
+          <div class="highlight-card">
+            <i data-lucide="calendar" class="highlight-icon"></i>
+            <h4>Flexible Scheduling</h4>
+            <p>Adapt to your business hours and seasonal needs</p>
+          </div>
+          <div class="highlight-card">
+            <i data-lucide="shield" class="highlight-icon"></i>
+            <h4>Local Partnerships</h4>
+            <p>Working with community businesses for 15+ years</p>
+          </div>
+          <div class="highlight-card">
+            <i data-lucide="phone" class="highlight-icon"></i>
+            <h4>Dedicated Support</h4>
+            <p>Local account managers who understand your area</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDUSTRY SPECIALIZATION -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="briefcase"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Local Industry Specialists</h2>
+          <p class="section-subtitle">Expertise in serving Outer London's diverse business landscape</p>
+        </div>
+        
+        <div class="service-highlights">
+          <div class="highlight-card">
+            <i data-lucide="school" class="highlight-icon"></i>
+            <h4>Educational Institutions</h4>
+            <p>Universities, colleges, and boarding schools</p>
+          </div>
+          <div class="highlight-card">
+            <i data-lucide="heart" class="highlight-icon"></i>
+            <h4>Healthcare Facilities</h4>
+            <p>Hospitals, care homes, and medical centers</p>
+          </div>
+          <div class="highlight-card">
+            <i data-lucide="utensils" class="highlight-icon"></i>
+            <h4>Local Hospitality</h4>
+            <p>Pubs, boutique hotels, and family restaurants</p>
+          </div>
+          <div class="highlight-card">
+            <i data-lucide="dumbbell" class="highlight-icon"></i>
+            <h4>Leisure Centers</h4>
+            <p>Gyms, spas, and sports facilities</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION CARDS SECTION -->
+    <section class="content-section locations-section">
+      <div class="section-connector">
+        <i data-lucide="list"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Our Outer London Service Locations</h2>
+          <p class="section-subtitle">Find your nearest service point across Outer London and home counties</p>
+        </div>
+        
+        <div class="location-grid" id="locationGrid">
+          <div class="loading-spinner">
+            <i data-lucide="loader-2" class="spinning"></i>
+            <span>Loading Outer London locations...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY SERVICE SECTION -->
+    <section class="emergency-service-section content-section">
+      <div class="section-connector">
+        <i data-lucide="phone"></i>
+      </div>
+      <div class="section-container">
+        <div class="emergency-service-content">
+          <div class="emergency-icon-wrapper">
+            <i data-lucide="phone"></i>
+          </div>
+          <div class="emergency-text">
+            <h3 class="emergency-title">Need Service in Outer London?</h3>
+            <p class="emergency-description">Contact us for fast laundry services across Outer London and surrounding areas.</p>
+          </div>
+          <div class="emergency-actions">
+            <a href="tel:+442071234567" class="emergency-call-button">
+              <i data-lucide="phone"></i>
+              Call Now
+            </a>
+            <button class="emergency-whatsapp-button" onclick="handleWhatsAppClick()">
+              <i data-lucide="message-circle"></i>
+              WhatsApp Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING MODAL -->
+  <div class="location-modal" id="locationModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-container">
+      <div class="modal-content" role="dialog" aria-labelledby="modalTitle">
+        <button class="close-modal" aria-label="Close location details">
+          <i data-lucide="x"></i>
+        </button>
+        
+        <div class="location-details" id="locationDetails">
+          <!-- Dynamic content loaded from JSON -->
+        </div>
+      </div>
+      
+      <!-- Sticky Sidebar Navigator -->
+      <div class="location-navigator" id="locationNavigator">
+        <div class="nav-header">
+          <h4>Outer London Locations</h4>
+        </div>
+        <div class="location-list" id="locationList">
+          <!-- Dynamic navigation items -->
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="footer"></div>
+  
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+
+<!-- Load scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- MANUAL HEADER/FOOTER -->
+<script>
+    // Manual header/footer load
+    fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('header').innerHTML = data;
+            console.log('✅ Header loaded');
+            
+            // Initialize Lucide icons
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            
+            // MANUALLY INITIALIZE MEGA MENUS
+            setTimeout(() => {
+                initMegaMenusManually();
+            }, 500);
+        });
+
+    fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('footer').innerHTML = data;
+            console.log('✅ Footer loaded');
+        });
+</script>
+
+<!-- MANUAL MEGA MENU INITIALIZATION -->
+<script>
+    function initMegaMenusManually() {
+        console.log('🔍 MANUAL: Initializing mega menus...');
+        
+        const megaTriggers = document.querySelectorAll('.mega-menu-trigger');
+        console.log('🔍 Found mega menu triggers:', megaTriggers.length);
+        
+        megaTriggers.forEach(trigger => {
+            const megaId = trigger.getAttribute('data-mega');
+            const megaMenu = document.getElementById(`${megaId}-mega`);
+            const navItem = trigger.closest('.nav-item-with-mega');
+            
+            console.log('🔍 Processing mega menu:', megaId, 'Found menu:', !!megaMenu);
+            
+            if (megaMenu && navItem) {
+                // Show mega menu on hover
+                navItem.addEventListener('mouseenter', function() {
+                    console.log('🔍 Mouse enter on:', megaId);
+                    
+                    // Close all other mega menus
+                    document.querySelectorAll('.mega-menu').forEach(menu => {
+                        menu.classList.remove('active');
+                    });
+                    document.querySelectorAll('.nav-item-with-mega').forEach(item => {
+                        item.classList.remove('menu-active');
+                    });
+                    
+                    // Open this mega menu
+                    megaMenu.classList.add('active');
+                    navItem.classList.add('menu-active');
+                });
+                
+                // Close when leaving
+                navItem.addEventListener('mouseleave', function(e) {
+                    const relatedTarget = e.relatedTarget;
+                    if (!megaMenu.contains(relatedTarget)) {
+                        setTimeout(() => {
+                            if (!megaMenu.matches(':hover') && !navItem.matches(':hover')) {
+                                megaMenu.classList.remove('active');
+                                navItem.classList.remove('menu-active');
+                            }
+                        }, 100);
+                    }
+                });
+                
+                megaMenu.addEventListener('mouseleave', function(e) {
+                    const relatedTarget = e.relatedTarget;
+                    if (!navItem.contains(relatedTarget)) {
+                        setTimeout(() => {
+                            if (!megaMenu.matches(':hover') && !navItem.matches(':hover')) {
+                                megaMenu.classList.remove('active');
+                                navItem.classList.remove('menu-active');
+                            }
+                        }, 100);
+                    }
+                });
+            }
+        });
+        
+        // Close mega menus when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-item-with-mega') && !e.target.closest('.mega-menu')) {
+                document.querySelectorAll('.mega-menu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+                document.querySelectorAll('.nav-item-with-mega').forEach(item => {
+                    item.classList.remove('menu-active');
+                });
+            }
+        });
+        
+        // Initialize mobile menu
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        if (mobileMenuButton && mobileNav) {
+            mobileMenuButton.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+                
+                const menuIcon = document.getElementById('menuIcon');
+                if (menuIcon) {
+                    const isActive = mobileNav.classList.contains('active');
+                    menuIcon.setAttribute('data-lucide', isActive ? 'x' : 'menu');
+                    if (typeof lucide !== 'undefined') {
+                        lucide.createIcons();
+                    }
+                }
+            });
+        }
+        
+        console.log('✅ Manual mega menu initialization complete');
+    }
+</script>
+
+<!-- HEADER SCROLL FUNCTIONALITY -->
+<script>
+    function initHeaderScroll() {
+        console.log('🔍 Initializing header scroll functionality...');
+        
+        let lastScrollTop = 0;
+        let isScrolling;
+
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.nav-container');
+            const revealZone = document.querySelector('.header-reveal-zone');
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Clear timeout for scroll end detection
+            window.clearTimeout(isScrolling);
+            
+            // Hide/Show header based on scroll direction
+            if (currentScroll > lastScrollTop && currentScroll > 100) {
+                // Scrolling down - hide header and move content up
+                if (nav) nav.classList.add('hidden');
+                if (revealZone) revealZone.classList.add('active');
+                if (document.querySelector('main')) {
+                    document.querySelector('main').style.marginTop = '0px';
+                }
+            } else {
+                // Scrolling up - show header and move content down
+                if (nav) nav.classList.remove('hidden');
+                if (revealZone) revealZone.classList.remove('active');
+                if (document.querySelector('main')) {
+                    document.querySelector('main').style.marginTop = '97px';
+                }
+            }
+            
+            // Add scrolled class for styling
+            if (nav) {
+                if (currentScroll > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            }
+            
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+            
+            // Detect scroll end
+            isScrolling = setTimeout(function() {
+                // Close any open mega menus when scroll stops
+                document.querySelectorAll('.mega-menu.active').forEach(menu => {
+                    if (!menu.matches(':hover')) {
+                        menu.classList.remove('active');
+                        const navItem = document.querySelector('.nav-item-with-mega.menu-active');
+                        if (navItem) navItem.classList.remove('menu-active');
+                    }
+                });
+            }, 150);
+        });
+
+        console.log('✅ Header scroll functionality initialized');
+    }
+
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(initHeaderScroll, 1000);
+    });
+</script>
+
+<!-- STANDALONE FILTER SYSTEM -->
+<script>
+    // Simple standalone filter - no CoverageMapSPA needed
+    console.log('🔍 STANDALONE: Starting Outer London filter system');
+    
+    async function loadAndFilterLocations() {
+        try {
+            console.log('🔍 Loading locations.json...');
+            const response = await fetch('locations.json');
+            const locationsData = await response.json();
+            
+            console.log('🔍 All locations loaded:', Object.keys(locationsData).length);
+            console.log('🔍 All locations:', Object.values(locationsData).map(l => `${l.name} (${l.areaSlug})`));
+            
+            // Filter to outer-london only
+            const outerLondonLocations = Object.values(locationsData)
+                .filter(loc => loc.areaSlug === 'outer-london');
+            
+            console.log('🔍 Filtered Outer London locations:', outerLondonLocations.map(l => l.name));
+            console.log('🔍 Total Outer London locations:', outerLondonLocations.length);
+            
+            // Render the filtered locations
+            renderLocationGrid(outerLondonLocations);
+            
+        } catch (error) {
+            console.error('❌ Error loading locations:', error);
+        }
+    }
+    
+    function renderLocationGrid(locations) {
+        const grid = document.getElementById('locationGrid');
+        if (!grid) {
+            console.error('❌ locationGrid element not found');
+            return;
+        }
+        
+        if (locations.length === 0) {
+            grid.innerHTML = '<div class="no-results">No Outer London locations found</div>';
+            return;
+        }
+        
+        let html = '';
+        locations.forEach(location => {
+            const services = location.services || [];
+            html += `
+                <div class="location-card ${location.areaSlug || ''}" data-location-id="${location.id}">
+                    <div class="card-header">
+                        <h3 class="card-title">${location.name}</h3>
+                        <span class="area-badge">${location.area}</span>
+                    </div>
+                    <p class="card-address">${location.address}</p>
+                    <div class="card-services">
+                        ${services.slice(0, 3).map(service => 
+                            `<span class="service-tag">${service}</span>`
+                        ).join('')}
+                        ${services.length > 3 ? 
+                            `<span class="service-tag">+${services.length - 3} more</span>` : ''
+                        }
+                    </div>
+                    <div class="card-actions">
+                        <button class="view-details-btn" onclick="openLocationModal('${location.id}')">View Details</button>
+                        <button class="directions-btn" onclick="window.open('https://maps.google.com/?q=${encodeURIComponent(location.address)}', '_blank')">
+                            Directions
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+        
+        grid.innerHTML = html;
+        console.log('✅ Outer London locations rendered:', locations.length);
+    }
+    
+    function handleWhatsAppClick() {
+        const phoneNumber = "442071234567";
+        const message = "Hi, I'm interested in your laundry services in Outer London. Can you provide more information?";
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+    }
+    
+    // Start the process
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(loadAndFilterLocations, 1000);
+    });
+</script>
+
+<!-- MODAL FUNCTIONALITY -->
+<script>
+    // MODAL FUNCTIONALITY
+    function openLocationModal(locationId) {
+        console.log('📍 Opening modal for:', locationId);
+        
+        // Load location data
+        fetch('locations.json')
+            .then(response => response.json())
+            .then(locationsData => {
+                const location = locationsData[locationId];
+                if (!location) {
+                    console.error('❌ Location not found:', locationId);
+                    return;
+                }
+                
+                // Update modal content
+                updateModalContent(location);
+                
+                // Show modal
+                showModal();
+            })
+            .catch(error => {
+                console.error('❌ Error loading location data:', error);
+            });
+    }
+    
+    function updateModalContent(location) {
+        const details = document.getElementById('locationDetails');
+        if (!details) {
+            console.error('❌ locationDetails element not found');
+            return;
+        }
+        
+        const services = location.services || [];
+        const hours = location.hours || {};
+        
+        details.innerHTML = `
+            <div class="location-header">
+                <h1 class="location-title" id="modalTitle">${location.name}</h1>
+                <div class="location-meta">
+                    <span class="location-address">${location.address}</span>
+                    <span class="location-phone">
+                        <a href="tel:${location.phoneRaw || location.phone}">${location.phone}</a>
+                    </span>
+                </div>
+            </div>
+            
+            ${services.length > 0 ? `
+            <div class="location-services">
+                <h3>Services</h3>
+                <ul class="service-list">
+                    ${services.map(service => 
+                        `<li>${service}</li>`
+                    ).join('')}
+                </ul>
+            </div>
+            ` : ''}
+            
+            ${Object.keys(hours).length > 0 ? `
+            <div class="location-hours">
+                <h3>Hours of Operation</h3>
+                <table class="hours-table">
+                    ${Object.entries(hours).map(([day, time]) => `
+                        <tr>
+                            <td>${day}</td>
+                            <td>${time}</td>
+                        </tr>
+                    `).join('')}
+                </table>
+            </div>
+            ` : ''}
+            
+            ${location.description ? `
+            <div class="location-description">
+                <h3>About This Location</h3>
+                <p>${location.description}</p>
+            </div>
+            ` : ''}
+            
+            <div class="location-actions">
+                <a href="/book/?location=${location.id}" class="btn-primary">
+                    <i data-lucide="calendar"></i>
+                    Book Service
+                </a>
+                <a href="https://maps.google.com/?q=${encodeURIComponent(location.address)}" class="btn-secondary" target="_blank">
+                    <i data-lucide="map-pinned"></i>
+                    Get Directions
+                </a>
+                <a href="tel:${location.phoneRaw || location.phone}" class="btn-link">
+                    <i data-lucide="phone"></i>
+                    Call ${location.phone}
+                </a>
+            </div>
+        `;
+        
+        // Re-initialize Lucide icons in the modal
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    }
+    
+    function showModal() {
+        const modal = document.getElementById('locationModal');
+        if (!modal) {
+            console.error('❌ locationModal element not found');
+            return;
+        }
+        
+        modal.setAttribute('aria-hidden', 'false');
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal() {
+        const modal = document.getElementById('locationModal');
+        if (modal) {
+            modal.setAttribute('aria-hidden', 'true');
+            modal.style.display = 'none';
+        }
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Add event listeners for modal close
+    document.addEventListener('DOMContentLoaded', function() {
+        const closeModalBtn = document.querySelector('.close-modal');
+        const modal = document.getElementById('locationModal');
+        
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', closeModal);
+        }
+        
+        if (modal) {
+            modal.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal-backdrop')) {
+                    closeModal();
+                }
+            });
+        }
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    });
+</script>
+</body>
+</html>

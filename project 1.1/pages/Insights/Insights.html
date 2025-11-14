@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Insights - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trusted results, expert insights, and success stories from London's leading laundry service.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --light: #f8fafc;
+      --dark: #1e293b;
+      --gray: #64748b;
+      --success: #10b981;
+    }
+    
+    .insights-hero {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: white;
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .insights-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+      background-size: cover;
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    
+    .hero-headline {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .hero-subheadline {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      opacity: 0.9;
+    }
+    
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin: 60px 0;
+    }
+    
+    .insight-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+    
+    .insight-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+    
+    .card-image {
+      height: 200px;
+      background-color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .image-placeholder {
+      color: var(--gray);
+      font-size: 14px;
+      text-align: center;
+    }
+    
+    .image-number {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--primary);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .card-content {
+      padding: 25px;
+    }
+    
+    .card-category {
+      display: inline-block;
+      background: var(--light);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+    
+    .card-excerpt {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    
+    .card-link:hover {
+      color: var(--primary-dark);
+    }
+    
+    .stats-section {
+      background: var(--light);
+      padding: 80px 0;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+    
+    .stat-item {
+      padding: 20px;
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      color: var(--dark);
+      font-weight: 600;
+    }
+    
+    .featured-insight {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin: 60px 0;
+    }
+    
+    .featured-content {
+      padding: 40px;
+    }
+    
+    .featured-badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .featured-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+    
+    .featured-excerpt {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+    
+    .btn-primary-custom {
+      background: var(--primary);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary-custom:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    .newsletter-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .newsletter-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .newsletter-subtitle {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+    
+    .newsletter-form {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .form-control-custom {
+      padding: 15px 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+    
+    .btn-newsletter {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-newsletter:hover {
+      background: #e69500;
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .hero-headline {
+        font-size: 2.5rem;
+      }
+      
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .featured-title {
+        font-size: 1.5rem;
+      }
+      
+      .newsletter-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div id="header"></div>
+  
+  <main>
+    <section class="insights-hero">
+      <div class="container">
+        <div class="hero-content text-center">
+          <div class="hero-badge">
+            <i data-lucide="lightbulb"></i>
+            <span>Insights & Resources</span>
+          </div>
+          <h1 class="hero-headline">Laundry Insights & Expertise</h1>
+          <p class="hero-subheadline">Discover expert tips, industry trends, and success stories from London's leading laundry service.</p>
+          <a href="#insights" class="btn btn-light btn-lg mt-3">Explore Insights</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="h1 mb-3">Latest Insights</h2>
+          <p class="lead text-muted">Stay informed with our expert advice and industry knowledge</p>
+        </div>
+        
+        <div class="insights-grid">
+          <!-- Insight Card 1 -->
+          <div class="insight-card">
+            <div class="card-image">
+              <div class="image-number">1</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Image to be added</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Fabric Care</span>
+              <h3 class="card-title">How to Properly Care for Delicate Fabrics</h3>
+              <p class="card-excerpt">Learn the best practices for washing and maintaining delicate fabrics like silk, cashmere, and lace to extend their lifespan.</p>
+              <a href="#" class="card-link">
+                Read More
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Insight Card 2 -->
+          <div class="insight-card">
+            <div class="card-image">
+              <div class="image-number">2</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Image to be added</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Stain Removal</span>
+              <h3 class="card-title">The Ultimate Guide to Removing Tough Stains</h3>
+              <p class="card-excerpt">Professional techniques for removing wine, ink, grease, and other stubborn stains from your clothing and linens.</p>
+              <a href="#" class="card-link">
+                Read More
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Insight Card 3 -->
+          <div class="insight-card">
+            <div class="card-image">
+              <div class="image-number">3</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Image to be added</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Eco-Friendly</span>
+              <h3 class="card-title">Sustainable Laundry Practices for a Greener Home</h3>
+              <p class="card-excerpt">Discover how to reduce your environmental impact with eco-friendly laundry habits and products.</p>
+              <a href="#" class="card-link">
+                Read More
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Featured Insight -->
+        <div class="featured-insight">
+          <div class="row g-0">
+            <div class="col-md-6">
+              <div class="card-image" style="height: 100%; min-height: 300px;">
+                <div class="image-number">F</div>
+                <div class="image-placeholder">
+                  <i data-lucide="image" width="64" height="64"></i>
+                  <p>Featured Image to be added</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="featured-content">
+                <span class="featured-badge">Featured Insight</span>
+                <h2 class="featured-title">The Future of Laundry: Technology & Innovation</h2>
+                <p class="featured-excerpt">Explore how smart appliances, AI, and sustainable technologies are revolutionizing the laundry industry and what it means for your home care routine.</p>
+                <a href="#" class="btn btn-primary-custom">Read Full Article</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mt-5">
+          <a href="#" class="btn btn-outline-primary btn-lg">View All Insights</a>
+        </div>
+      </div>
+    </section>
+    
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Satisfaction Rate</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Customer Support</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="newsletter-section">
+      <div class="container">
+        <h2 class="newsletter-title">Stay Updated</h2>
+        <p class="newsletter-subtitle">Subscribe to our newsletter for the latest laundry tips, exclusive offers, and industry insights.</p>
+        
+        <div class="newsletter-form">
+          <div class="input-group mb-3">
+            <input type="email" class="form-control form-control-custom" placeholder="Enter your email address">
+            <button class="btn btn-newsletter" type="button">Subscribe</button>
+          </div>
+          <p class="small">We respect your privacy. Unsubscribe at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency-service-section">
+      <div class="section-container">
+        <div class="emergency-service-content">
+          <div class="emergency-icon-wrapper">
+            <i data-lucide="phone"></i>
+          </div>
+          <div class="emergency-text">
+            <h3 class="emergency-title">Need More Information?</h3>
+            <p class="emergency-description">Contact us today and speak with one of our team members.</p>
+          </div>
+          <div class="emergency-actions">
+            <a href="tel:+442071234567" class="emergency-call-button">
+              <i data-lucide="phone"></i>
+              Call Now
+            </a>
+            <button class="emergency-whatsapp-button" onclick="handleWhatsAppClick()">
+              <i data-lucide="message-circle"></i>
+              WhatsApp Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer"></div>
+  
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/script.js"></script>
+  
+  <script>
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              initMegaMenus();
+              initMobileMenu();
+              initCoverageTabs();
+              if (typeof lucide !== 'undefined') lucide.createIcons();
+            }, 100);
+          }
+        });
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        });
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      setTimeout(() => initOffcanvasListeners(), 500);
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

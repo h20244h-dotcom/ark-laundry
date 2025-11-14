@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gym & Spa Towel Services - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="High-volume towel services for gyms, fitness centers, and spas with fast turnaround, odor-free guarantee, and premium quality towels.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../services-theme.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    /* Gym & Spa Service Theme */
+    .service-page.gym-theme {
+      --service-primary: var(--service-gym);
+      --service-primary-light: var(--service-gym-light);
+    }
+    
+    .gym-theme .service-hero {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.9) 0%, rgba(124, 58, 237, 0.7) 100%), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover;
+    }
+    
+    .gym-theme .service-category-icon,
+    .gym-theme .service-detail-icon,
+    .gym-theme .service-cta,
+    .gym-theme .process-step-number {
+      background: var(--service-gym);
+    }
+    
+    .gym-theme .service-features li i {
+      color: var(--service-gym);
+    }
+
+    /* Stats Section */
+    .service-stats {
+      padding: 4rem 0;
+      background: var(--background-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid var(--service-gym);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--service-gym);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* Facility Types Grid */
+    .facility-types {
+      padding: 4rem 0;
+      background: white;
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .facility-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+    }
+
+    .facility-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .facility-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--service-gym-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: var(--service-gym);
+    }
+
+    .facility-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .facility-description {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Process Section */
+    .process-section {
+      padding: 4rem 0;
+      background: var(--background-light);
+    }
+
+    .process-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      max-width: 1000px;
+      margin: 4rem auto 0;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--service-gym);
+      z-index: 1;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .process-step-number {
+      width: 80px;
+      height: 80px;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 1.5rem;
+    }
+
+    .process-step-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .process-step-description {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .process-steps {
+        flex-direction: column;
+        gap: 3rem;
+      }
+      
+      .process-steps::before {
+        display: none;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .facility-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="service-page gym-theme">
+  
+  <div id="header"></div>
+  
+  <main>
+    <!-- Gym & Spa Hero Section -->
+    <section class="service-hero">
+      <div class="container">
+        <div class="hero-badge">
+          <i data-lucide="dumbbell"></i>
+          <span>High-Volume Fitness & Wellness</span>
+        </div>
+        <h1>Gym & Spa Towel Services</h1>
+        <p>Professional towel services for gyms, fitness centers, and spa facilities. High-volume capacity processing 1,000+ towels per day with odor-free guarantee and premium quality that enhances member experience.</p>
+        
+        <!-- Hero Image Placeholder -->
+        <div class="image-placeholder">
+          <div class="placeholder-number">1</div>
+          <i data-lucide="dumbbell" class="placeholder-icon"></i>
+          <span>Modern Gym Facility Scene</span>
+        </div>
+
+        <div class="hero-cta-group">
+          <button class="hero-cta-button primary" onclick="scrollToSection('features')">
+            <i data-lucide="shirt"></i>
+            Explore Our Services
+          </button>
+          <button class="hero-cta-button secondary" onclick="window.location.href='../../contact/'">
+            <i data-lucide="phone"></i>
+            Get Gym Quote
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gym Stats Section -->
+    <section class="service-stats">
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">1000+</div>
+            <div class="stat-label">Towels Daily</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Germ Free</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Collection</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">Same Day</div>
+            <div class="stat-label">Emergency Service</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Features Section -->
+    <section id="features" class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="shirt"></i>
+          </div>
+          <h2>High-Volume Towel Excellence</h2>
+          <p>Fresh, fluffy towels that impress every member and enhance their fitness experience</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="gauge"></i>
+            </div>
+            <h3 class="service-detail-title">High-Volume Capacity</h3>
+            <p class="service-detail-description">Process 1,000+ towels daily with industrial-grade equipment and dedicated production lines for fitness facilities.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Industrial-grade washing equipment</li>
+              <li><i data-lucide="check"></i> Dedicated fitness facility lines</li>
+              <li><i data-lucide="check"></i> Scalable from studios to chains</li>
+              <li><i data-lucide="check"></i> Consistent quality at any volume</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Get Capacity Quote
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="wind"></i>
+            </div>
+            <h3 class="service-detail-title">Odor-Free Guarantee</h3>
+            <p class="service-detail-description">Advanced ozone technology eliminates bacteria and odors completely with triple-rinse process for absolute freshness.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Advanced ozone technology</li>
+              <li><i data-lucide="check"></i> Triple-rinse process</li>
+              <li><i data-lucide="check"></i> No detergent residue</li>
+              <li><i data-lucide="check"></i> Fresh, clean scent</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Learn About Hygiene
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="package"></i>
+            </div>
+            <h3 class="service-detail-title">Flexible Rental Programs</h3>
+            <p class="service-detail-description">Complete towel rental solutions with no capital investment and automatic replacement for worn items.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> No capital investment</li>
+              <li><i data-lucide="check"></i> Economy to luxury options</li>
+              <li><i data-lucide="check"></i> Automatic replacement</li>
+              <li><i data-lucide="check"></i> Perfect presentation always</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Rental Options
+            </a>
+          </div>
+
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <h3 class="service-detail-title">Premium Quality Towels</h3>
+            <p class="service-detail-description">Commercial-grade towels built for 300+ washes with superior absorbency and softness that members notice.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> 300+ wash durability</li>
+              <li><i data-lucide="check"></i> Superior absorbency</li>
+              <li><i data-lucide="check"></i> Multiple size options</li>
+              <li><i data-lucide="check"></i> Luxury softness</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              View Towel Options
+            </a>
+          </div>
+
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="clock"></i>
+            </div>
+            <h3 class="service-detail-title">Rapid Turnaround</h3>
+            <p class="service-detail-description">Daily collection and delivery with same-day emergency service for unexpected high-volume days.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Daily collection service</li>
+              <li><i data-lucide="check"></i> Same-day emergency</li>
+              <li><i data-lucide="check"></i> Multiple daily pickups</li>
+              <li><i data-lucide="check"></i> Uninterrupted service</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Check Availability
+            </a>
+          </div>
+
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="droplet"></i>
+            </div>
+            <h3 class="service-detail-title">Specialized Cleaning</h3>
+            <p class="service-detail-description">Separate processing for different contamination levels with high-temperature sanitization and skin-safe detergents.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Separate processing lines</li>
+              <li><i data-lucide="check"></i> 71°C+ sanitization</li>
+              <li><i data-lucide="check"></i> Hypoallergenic detergents</li>
+              <li><i data-lucide="check"></i> Skin-safe for all types</li>
+            </ul>
+            <a href="../../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Learn About Cleaning
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facility Types Section -->
+    <section class="facility-types">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="building"></i>
+          </div>
+          <h2>Serving All Fitness & Wellness Facilities</h2>
+          <p>Customized solutions for every type of fitness and wellness operation</p>
+        </div>
+        
+        <div class="facility-grid">
+          <div class="facility-card">
+            <div class="facility-icon">
+              <i data-lucide="dumbbell"></i>
+            </div>
+            <h3 class="facility-title">Gyms & Fitness Centers</h3>
+            <p class="facility-description">High-volume daily processing for member towels in personal training studios, CrossFit boxes, and multi-floor fitness centers.</p>
+          </div>
+          
+          <div class="facility-card">
+            <div class="facility-icon">
+              <i data-lucide="heart"></i>
+            </div>
+            <h3 class="facility-title">Spas & Wellness Centers</h3>
+            <p class="facility-description">Luxury towel processing for spa treatments and massage therapy with extra-soft finishing for premium experiences.</p>
+          </div>
+          
+          <div class="facility-card">
+            <div class="facility-icon">
+              <i data-lucide="waves"></i>
+            </div>
+            <h3 class="facility-title">Swimming Pools & Aquatics</h3>
+            <p class="facility-description">Chlorine-resistant processing for pool towels with heavy-duty cleaning and specialized drying protocols.</p>
+          </div>
+          
+          <div class="facility-card">
+            <div class="facility-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3 class="facility-title">Yoga & Pilates Studios</h3>
+            <p class="facility-description">Gentle eco-friendly processing for yoga mat towels with fragrance-free options for sensitive clientele.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="refresh-cw"></i>
+          </div>
+          <h2>Our Gym Towel Process</h2>
+          <p>How we deliver fresh, hygienic towels to your facility every day</p>
+        </div>
+        
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="process-step-number">1</div>
+            <h3 class="process-step-title">Scheduled Collection</h3>
+            <p class="process-step-description">We collect soiled towels at pre-arranged times that work with your facility's schedule.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">2</div>
+            <h3 class="process-step-title">Specialized Sorting</h3>
+            <p class="process-step-description">Towels are sorted by facility type and contamination level for appropriate processing.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">3</div>
+            <h3 class="process-step-title">Advanced Cleaning</h3>
+            <p class="process-step-description">High-temperature washing with specialized detergents for fitness facilities.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">4</div>
+            <h3 class="process-step-title">Quality Inspection</h3>
+            <p class="process-step-description">Every towel is inspected for quality, softness, and hygiene standards.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">5</div>
+            <h3 class="process-step-title">Timely Delivery</h3>
+            <p class="process-step-description">Fresh, folded towels delivered back to your facility on your schedule.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Ready to Upgrade Your Towel Service?</h2>
+        <p>Join London's premier fitness facilities with our professional towel service. Get a free, no-obligation quote today.</p>
+        <div class="cta-buttons">
+          <a href="../../contact/" class="cta-button primary">
+            <i data-lucide="phone"></i>
+            Get Gym Quote
+          </a>
+          <a href="tel:+442071234567" class="cta-button secondary">
+            <i data-lucide="phone-call"></i>
+            Call Fitness Team
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer"></div>
+  
+  <!-- WhatsApp Floating Button -->
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+
+    // Load header and footer components
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+              }
+            }, 100);
+          }
+        })
+        .catch(error => console.error('Error loading header:', error));
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          }
+        })
+        .catch(error => console.error('Error loading footer:', error));
+    }
+
+    // Scroll to section function
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // WhatsApp function
+    function handleWhatsAppClick() {
+      const phoneNumber = "442071234567";
+      const message = "Hi, I'm interested in your gym and spa towel services. Can you provide more information and pricing?";
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+  </script>
+</body>
+</html>

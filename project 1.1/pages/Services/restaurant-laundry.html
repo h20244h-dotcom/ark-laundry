@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Restaurant Laundry Services - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional restaurant laundry services for tablecloths, napkins, chef uniforms, and kitchen textiles. FSA compliant with same-day service.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="services-theme.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    /* Restaurant Service Theme */
+    .service-page.restaurant-theme {
+      --service-primary: var(--service-restaurant);
+      --service-primary-light: var(--service-restaurant-light);
+    }
+    
+    .restaurant-theme .service-hero {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.9) 0%, rgba(217, 119, 6, 0.7) 100%);
+      color: white;
+      padding: 10rem 0 6rem;
+      text-align: center;
+      margin-top: 97px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .restaurant-theme .service-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, transparent 99%, rgba(255,255,255,0.05) 99%) 0 0 / 100px 100px,
+        linear-gradient(0deg, transparent 99%, rgba(255,255,255,0.05) 99%) 0 0 / 100px 100px;
+      pointer-events: none;
+    }
+
+    .restaurant-theme .service-category-icon,
+    .restaurant-theme .service-detail-icon,
+    .restaurant-theme .service-cta,
+    .restaurant-theme .process-step-number {
+      background: var(--service-restaurant);
+    }
+    
+    .restaurant-theme .service-features li i {
+      color: var(--service-restaurant);
+    }
+
+    /* Restaurant-specific background lines */
+    .restaurant-service-section {
+      position: relative;
+    }
+
+    .restaurant-service-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, transparent 99%, rgba(217, 119, 6, 0.02) 99%) 0 0 / 50px 50px,
+        linear-gradient(0deg, transparent 99%, rgba(217, 119, 6, 0.02) 99%) 0 0 / 50px 50px;
+      pointer-events: none;
+    }
+
+    /* Enhanced Feature Grid */
+    .restaurant-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .restaurant-feature-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .restaurant-feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--service-restaurant);
+    }
+
+    .restaurant-feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .restaurant-feature-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--service-restaurant-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--service-restaurant);
+    }
+
+    /* Stats Section */
+    .restaurant-stats {
+      background: linear-gradient(135deg, #fef7ed 0%, #fed7aa 100%);
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--service-restaurant);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* Process Section */
+    .restaurant-process {
+      padding: 6rem 0;
+      background: white;
+    }
+
+    .process-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      max-width: 1000px;
+      margin: 4rem auto 0;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--service-restaurant);
+      z-index: 1;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .process-step-number {
+      width: 80px;
+      height: 80px;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 1.5rem;
+    }
+
+    .process-step-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .process-step-description {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .restaurant-cta {
+      background: linear-gradient(135deg, var(--service-restaurant), #f59e0b);
+      color: white;
+      padding: 5rem 0;
+      text-align: center;
+    }
+
+    /* Image Placeholders */
+    .image-placeholder {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 3rem;
+      margin: 2rem auto;
+      max-width: 800px;
+      text-align: center;
+      color: white;
+    }
+
+    .placeholder-number {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      background: white;
+      color: var(--service-restaurant);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .placeholder-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .process-steps {
+        flex-direction: column;
+        gap: 3rem;
+      }
+      
+      .process-steps::before {
+        display: none;
+      }
+      
+      .restaurant-features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="service-page restaurant-theme">
+  
+  <div id="header"></div>
+  
+  <main>
+    <!-- Restaurant Service Hero -->
+    <section class="service-hero">
+      <div class="container">
+        <div class="hero-badge">
+          <i data-lucide="utensils"></i>
+          <span>Restaurant Laundry Services</span>
+        </div>
+        <h1>Fine Dining Laundry Excellence</h1>
+        <p>FSA compliant laundry services for restaurants, bistros, and fine dining establishments. Professional cleaning for table linens, chef uniforms, and kitchen textiles with expert stain removal and flexible same-day scheduling.</p>
+        
+        <!-- Hero Image Placeholder -->
+        <div class="image-placeholder">
+          <div class="placeholder-number">1</div>
+          <i data-lucide="chef-hat" class="placeholder-icon"></i>
+          <div>Restaurant Kitchen Scene</div>
+          <small style="opacity: 0.7;">Professional kitchen with chefs and clean linens</small>
+        </div>
+
+        <div class="hero-cta-group">
+          <button class="hero-cta-button primary" onclick="scrollToSection('services')">
+            <i data-lucide="utensils"></i>
+            Explore Services
+          </button>
+          <button class="hero-cta-button secondary" onclick="window.location.href='../contact/'">
+            <i data-lucide="phone"></i>
+            Get Restaurant Quote
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restaurant Stats -->
+    <section class="restaurant-stats">
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">150+</div>
+            <div class="stat-label">Restaurant Partners</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">FSA</div>
+            <div class="stat-label">Compliant</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">Same Day</div>
+            <div class="stat-label">Service Available</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Stain Removal</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Services Section -->
+    <section id="services" class="service-category-section restaurant-service-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="utensils"></i>
+          </div>
+          <h2 class="service-category-title">FSA Compliant Restaurant Services</h2>
+          <p class="service-category-subtitle">Food safety standards with professional presentation for London's dining establishments</p>
+        </div>
+        
+        <div class="restaurant-features-grid">
+          <div class="restaurant-feature-card">
+            <div class="restaurant-feature-icon">
+              <i data-lucide="table"></i>
+            </div>
+            <h3 class="service-detail-title">Table Linen Excellence</h3>
+            <p class="service-detail-description">Premium cleaning for tablecloths, napkins, runners, and place mats with expert stain removal for wine, oil, and food stains.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Wine & food stain expertise</li>
+              <li><i data-lucide="check"></i> Professional crisp pressing</li>
+              <li><i data-lucide="check"></i> Luxury fabric preservation</li>
+              <li><i data-lucide="check"></i> Same-day service available</li>
+            </ul>
+            <a href="../services/restaurant-linen/table-linens/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Table Linens
+            </a>
+          </div>
+          
+          <div class="restaurant-feature-card">
+            <div class="restaurant-feature-icon">
+              <i data-lucide="shirt"></i>
+            </div>
+            <h3 class="service-detail-title">Chef Whites & Uniforms</h3>
+            <p class="service-detail-description">Specialized laundering for chef jackets, aprons, and server uniforms with heavy-duty stain removal for kitchen environments.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Grease & food stain removal</li>
+              <li><i data-lucide="check"></i> Bright white maintenance</li>
+              <li><i data-lucide="check"></i> Professional pressing</li>
+              <li><i data-lucide="check"></i> Quick turnaround</li>
+            </ul>
+            <a href="../services/restaurant-linen/chef-uniforms/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Chef Uniforms
+            </a>
+          </div>
+          
+          <div class="restaurant-feature-card">
+            <div class="restaurant-feature-icon">
+              <i data-lucide="shield"></i>
+            </div>
+            <h3 class="service-detail-title">Food Safety Compliance</h3>
+            <p class="service-detail-description">FSA compliant processes with high-temperature washing and separate processing for front-of-house and kitchen textiles.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> 71°C+ temperature washing</li>
+              <li><i data-lucide="check"></i> Pathogen elimination</li>
+              <li><i data-lucide="check"></i> Separate processing areas</li>
+              <li><i data-lucide="check"></i> Food-safe detergents</li>
+            </ul>
+            <a href="../services/restaurant-linen/food-safety/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Food Safety
+            </a>
+          </div>
+
+          <div class="restaurant-feature-card">
+            <div class="restaurant-feature-icon">
+              <i data-lucide="clock"></i>
+            </div>
+            <h3 class="service-detail-title">Flexible Scheduling</h3>
+            <p class="service-detail-description">Multiple daily collections and flexible scheduling to accommodate busy restaurant service periods without disruption.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Multiple daily collections</li>
+              <li><i data-lucide="check"></i> Evening & weekend pickups</li>
+              <li><i data-lucide="check"></i> Same-day service option</li>
+              <li><i data-lucide="check"></i> Emergency turnaround</li>
+            </ul>
+            <a href="../services/restaurant-linen/scheduling/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Scheduling
+            </a>
+          </div>
+
+          <div class="restaurant-feature-card">
+            <div class="restaurant-feature-icon">
+              <i data-lucide="droplet"></i>
+            </div>
+            <h3 class="service-detail-title">Expert Stain Removal</h3>
+            <p class="service-detail-description">Specialized treatment for restaurant-specific stains including red wine, olive oil, tomato sauce, and cooking oils.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Red wine expertise</li>
+              <li><i data-lucide="check"></i> Oil & grease removal</li>
+              <li><i data-lucide="check"></i> Pre-treatment inspection</li>
+              <li><i data-lucide="check"></i> Sauce stain specialists</li>
+            </ul>
+            <a href="../services/restaurant-linen/stain-removal/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Stain Removal
+            </a>
+          </div>
+
+          <div class="restaurant-feature-card">
+            <div class="restaurant-feature-icon">
+              <i data-lucide="truck"></i>
+            </div>
+            <h3 class="service-detail-title">Emergency Service</h3>
+            <p class="service-detail-description">4-hour emergency turnaround for urgent needs, special events, and unexpected spills with direct phone line support.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> 4-hour emergency turnaround</li>
+              <li><i data-lucide="check"></i> Special events support</li>
+              <li><i data-lucide="check"></i> Direct emergency line</li>
+              <li><i data-lucide="check"></i> Weekend availability</li>
+            </ul>
+            <a href="../services/restaurant-linen/emergency/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Explore Emergency Service
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="restaurant-process">
+      <div class="section-container">
+        <div class="service-category-header">
+          <h2 class="service-category-title">Our Restaurant Laundry Process</h2>
+          <p class="service-category-subtitle">How we deliver impeccable results for London's dining establishments</p>
+        </div>
+        
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="process-step-number">1</div>
+            <h3 class="process-step-title">Scheduled Collection</h3>
+            <p class="process-step-description">We collect soiled linens at times that work around your service schedule</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">2</div>
+            <h3 class="process-step-title">FSA Compliant Sorting</h3>
+            <p class="process-step-description">Items sorted by type with separate processing for kitchen and dining areas</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">3</div>
+            <h3 class="process-step-title">Expert Stain Treatment</h3>
+            <p class="process-step-description">Pre-treatment and specialized cleaning for restaurant-specific stains</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">4</div>
+            <h3 class="process-step-title">Quality Inspection</h3>
+            <p class="process-step-description">Every item inspected to ensure perfect results before packaging</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">5</div>
+            <h3 class="process-step-title">Timely Delivery</h3>
+            <p class="process-step-description">Clean, pressed linens delivered back according to your schedule</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional Services Section -->
+    <section class="service-category-section restaurant-service-section" style="background: #f8fafc;">
+      <div class="section-container">
+        <div class="service-category-header">
+          <h2 class="service-category-title">Why Restaurants Choose Us</h2>
+          <p class="service-category-subtitle">Trusted by London's finest dining establishments for consistent quality and reliability</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card restaurant-card">
+            <div class="service-detail-icon">
+              <i data-lucide="award"></i>
+            </div>
+            <h3 class="service-detail-title">Michelin-Star Experience</h3>
+            <p class="service-detail-description">Serving London's top restaurants with the same standards expected by Michelin inspectors and discerning diners.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Luxury dining standards</li>
+              <li><i data-lucide="check"></i> Premium fabric care</li>
+              <li><i data-lucide="check"></i> White glove service</li>
+            </ul>
+          </div>
+          
+          <div class="service-detail-card restaurant-card">
+            <div class="service-detail-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3 class="service-detail-title">Scalable Solutions</h3>
+            <p class="service-detail-description">Flexible services that scale from intimate 10-table bistros to large 200-seat restaurant venues and event spaces.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Any size establishment</li>
+              <li><i data-lucide="check"></i> Volume pricing</li>
+              <li><i data-lucide="check"></i> Custom schedules</li>
+            </ul>
+          </div>
+          
+          <div class="service-detail-card restaurant-card">
+            <div class="service-detail-icon">
+              <i data-lucide="bar-chart"></i>
+            </div>
+            <h3 class="service-detail-title">Inventory Management</h3>
+            <p class="service-detail-description">Real-time tracking and automated alerts ensure you never run short of linens during peak service periods.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Real-time tracking</li>
+              <li><i data-lucide="check"></i> Automated alerts</li>
+              <li><i data-lucide="check"></i> Stock optimization</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Additional Image Placeholder -->
+        <div class="image-placeholder" style="background: rgba(217, 119, 6, 0.1); border-color: rgba(217, 119, 6, 0.3); color: var(--text-dark); margin-top: 3rem;">
+          <div class="placeholder-number" style="color: var(--service-restaurant);">2</div>
+          <i data-lucide="table" class="placeholder-icon" style="color: var(--service-restaurant);"></i>
+          <div>Restaurant Dining Scene</div>
+          <small style="opacity: 0.7;">Elegant dining setting with perfectly pressed linens</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="restaurant-cta">
+      <div class="container">
+        <h2>Ready to Elevate Your Restaurant's Presentation?</h2>
+        <p>Join 150+ London restaurants who trust us with their laundry needs. Get a free, no-obligation quote today.</p>
+        <div class="cta-buttons">
+          <a href="../contact/" class="cta-button primary">
+            <i data-lucide="phone"></i>
+            Get Restaurant Quote
+          </a>
+          <a href="tel:+442071234567" class="cta-button secondary">
+            <i data-lucide="phone-call"></i>
+            Call Restaurant Team
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer"></div>
+  
+  <!-- WhatsApp Floating Button -->
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JavaScript -->
+  <script>
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+
+    // Load header and footer components
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              // Ensure mega menus are initialized
+              if (typeof initMegaMenus === 'function') {
+                initMegaMenus();
+              }
+              if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+              }
+            }, 100);
+          }
+        })
+        .catch(error => console.error('Error loading header:', error));
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          }
+        })
+        .catch(error => console.error('Error loading footer:', error));
+    }
+
+    // Scroll to section function
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // WhatsApp function
+    function handleWhatsAppClick() {
+      const phoneNumber = "442071234567";
+      const message = "Hi, I'm interested in your restaurant laundry services. Can you provide more information about your FSA compliant cleaning?";
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Initialize mega menus if function exists
+    function initMegaMenus() {
+      console.log('Initializing restaurant page mega menus...');
+      // Your existing mega menu initialization code here
+    }
+  </script>
+</body>
+</html>

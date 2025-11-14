@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cafes Wash & Fold - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional wash and fold services for cafes including aprons, towels, and uniforms. No minimums, affordable pricing with quick 24-48 hour turnaround.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="services-theme.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    /* Cafe Service Theme */
+    .service-page.cafe-theme {
+      --service-primary: #d97706;
+      --service-primary-light: rgba(217, 119, 6, 0.1);
+    }
+    
+    .cafe-theme .service-hero {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.9) 0%, rgba(217, 119, 6, 0.7) 100%), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover;
+    }
+    
+    .cafe-theme .service-category-icon,
+    .cafe-theme .service-detail-icon,
+    .cafe-theme .service-cta,
+    .cafe-theme .process-step-number {
+      background: var(--service-primary);
+    }
+    
+    .cafe-theme .service-features li i {
+      color: var(--service-primary);
+    }
+
+    .cafe-theme .stat-card {
+      border-left: 4px solid var(--service-primary);
+    }
+
+    .cafe-theme .feature-icon-wrapper {
+      background: var(--service-primary-light);
+      color: var(--service-primary);
+    }
+
+    /* Cafe-specific adjustments */
+    .cafe-stats {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    }
+
+    .cafe-benefits {
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body class="service-page cafe-theme">
+  
+  <div id="header"></div>
+  
+  <main style="margin-top: 97px;">
+    <!-- Cafe Service Hero -->
+    <section class="service-hero">
+      <div class="container">
+        <div class="hero-badge">
+          <i data-lucide="coffee"></i>
+          <span>Small Business Friendly</span>
+        </div>
+        <h1>Café Wash & Fold Services</h1>
+        <p>Professional laundry services designed for independent cafes and coffee shops. No minimums, affordable pricing with quick 24-48 hour turnaround.</p>
+        
+        <!-- Hero Image Placeholder -->
+        <div class="hero-image-placeholder">
+          <div class="placeholder-number">1</div>
+          <i data-lucide="coffee" class="placeholder-icon"></i>
+          <div>Modern Cafe Interior Scene</div>
+          <small style="opacity: 0.7;">Professional coffee shop with baristas in clean uniforms</small>
+        </div>
+
+        <div class="hero-cta-group">
+          <button class="hero-cta-button primary" onclick="scrollToSection('cafe-features')">
+            <i data-lucide="info"></i>
+            Explore Cafe Services
+          </button>
+          <button class="hero-cta-button secondary" onclick="window.location.href='../contact/'">
+            <i data-lucide="phone"></i>
+            Get Cafe Quote
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cafe Stats -->
+    <section class="service-stats cafe-stats">
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">£0</div>
+            <div class="stat-label">Minimum Order</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24-48h</div>
+            <div class="stat-label">Turnaround</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">London Cafes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">Flexible</div>
+            <div class="stat-label">Scheduling</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cafe Features Section -->
+    <section id="cafe-features" class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="coffee"></i>
+          </div>
+          <h2>Café-Friendly Laundry Solutions</h2>
+          <p>Professional service without the premium price - designed specifically for independent coffee shops</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="x-circle"></i>
+            </div>
+            <h3 class="service-detail-title">No Minimums Required</h3>
+            <p class="service-detail-description">Perfect for independent cafes and small coffee shops. No minimum order requirements - use our service when you need it.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Perfect for small batches</li>
+              <li><i data-lucide="check"></i> Pay only for what you wash</li>
+              <li><i data-lucide="check"></i> Transparent pricing</li>
+              <li><i data-lucide="check"></i> No commitment required</li>
+            </ul>
+            <a href="../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Get Started
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="pound-sterling"></i>
+            </div>
+            <h3 class="service-detail-title">Affordable Pricing</h3>
+            <p class="service-detail-description">Budget-friendly rates designed for small businesses. Volume discounts available as you grow with your cafe.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Small business rates</li>
+              <li><i data-lucide="check"></i> Volume discounts available</li>
+              <li><i data-lucide="check"></i> No hidden fees</li>
+              <li><i data-lucide="check"></i> Cost-effective solution</li>
+            </ul>
+            <a href="../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              See Pricing
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="timer"></i>
+            </div>
+            <h3 class="service-detail-title">24-48 Hour Turnaround</h3>
+            <p class="service-detail-description">Quick turnaround perfect for busy cafes. Keep your operations running smoothly with reliable service.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Standard: 48 hours</li>
+              <li><i data-lucide="check"></i> Express: 24 hours</li>
+              <li><i data-lucide="check"></i> Same-day emergency</li>
+              <li><i data-lucide="check"></i> Reliable scheduling</li>
+            </ul>
+            <a href="../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Schedule Service
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cafe Services Details -->
+    <section class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <div class="service-category-icon">
+            <i data-lucide="shirt"></i>
+          </div>
+          <h2>What We Clean for Cafes</h2>
+          <p>Complete wash and fold services for all your cafe laundry needs</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="shirt"></i>
+            </div>
+            <h3 class="service-detail-title">Staff Uniforms & Aprons</h3>
+            <p class="service-detail-description">Professional cleaning of barista aprons, staff shirts, and uniforms with expert stain removal.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Barista aprons & shirts</li>
+              <li><i data-lucide="check"></i> Coffee & milk stain removal</li>
+              <li><i data-lucide="check"></i> Food spill expertise</li>
+              <li><i data-lucide="check"></i> Pressed and ready to wear</li>
+            </ul>
+            <a href="../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Order Service
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="droplet"></i>
+            </div>
+            <h3 class="service-detail-title">Towels & Cleaning Cloths</h3>
+            <p class="service-detail-description">Kitchen towels, cleaning cloths, and bar towels professionally cleaned and sanitized.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Kitchen & bar towels</li>
+              <li><i data-lucide="check"></i> Cleaning cloths & rags</li>
+              <li><i data-lucide="check"></i> Food-safe sanitization</li>
+              <li><i data-lucide="check"></i> Maintained absorbency</li>
+            </ul>
+            <a href="../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Order Service
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="package"></i>
+            </div>
+            <h3 class="service-detail-title">Complete Wash & Fold</h3>
+            <p class="service-detail-description">Full-service laundry: wash, dry, fold, and deliver. Simple, convenient, and hassle-free.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Wash, dry & fold service</li>
+              <li><i data-lucide="check"></i> Organized packaging</li>
+              <li><i data-lucide="check"></i> Easy storage ready</li>
+              <li><i data-lucide="check"></i> Dedicated collection bags</li>
+            </ul>
+            <a href="../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Order Service
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional Cafe Features -->
+    <section class="service-category-section">
+      <div class="section-container">
+        <div class="service-detail-grid">
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="calendar"></i>
+            </div>
+            <h3 class="service-detail-title">Flexible Scheduling</h3>
+            <p class="service-detail-description">Collection times that work around your cafe's opening hours and busy periods.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Early morning pickups</li>
+              <li><i data-lucide="check"></i> Evening collections</li>
+              <li><i data-lucide="check"></i> Weekly or bi-weekly</li>
+              <li><i data-lucide="check"></i> On-demand service</li>
+            </ul>
+            <a href="../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Set Schedule
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="leaf"></i>
+            </div>
+            <h3 class="service-detail-title">Eco-Friendly Methods</h3>
+            <p class="service-detail-description">Sustainable cleaning that aligns with your cafe's environmental values and commitments.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Biodegradable detergents</li>
+              <li><i data-lucide="check"></i> Energy-efficient processes</li>
+              <li><i data-lucide="check"></i> Water conservation</li>
+              <li><i data-lucide="check"></i> Sustainable practices</li>
+            </ul>
+            <a href="../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Learn More
+            </a>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="shield"></i>
+            </div>
+            <h3 class="service-detail-title">Hygiene & Quality</h3>
+            <p class="service-detail-description">Maintain the highest standards of cleanliness and presentation for your cafe.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Hospital-grade clean</li>
+              <li><i data-lucide="check"></i> Food-safe standards</li>
+              <li><i data-lucide="check"></i> Quality inspection</li>
+              <li><i data-lucide="check"></i> Professional presentation</li>
+            </ul>
+            <a href="../contact/" class="service-cta">
+              <i data-lucide="arrow-right"></i>
+              Quality Promise
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="service-category-section cafe-benefits">
+      <div class="section-container">
+        <div class="service-category-header">
+          <h2>Why Cafes Love Our Service</h2>
+          <p>Designed specifically for independent coffee shops and their unique needs</p>
+        </div>
+        
+        <div class="service-detail-grid">
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="coffee"></i>
+            </div>
+            <h3 class="service-detail-title">Small Business Specialist</h3>
+            <p class="service-detail-description">15+ years serving independent cafes across London. We understand the unique needs and budgets of small coffee shop owners.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Cafe industry expertise</li>
+              <li><i data-lucide="check"></i> Small business understanding</li>
+              <li><i data-lucide="check"></i> Budget-conscious solutions</li>
+              <li><i data-lucide="check"></i> Personalized service</li>
+            </ul>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="check-circle"></i>
+            </div>
+            <h3 class="service-detail-title">No Long-Term Contracts</h3>
+            <p class="service-detail-description">Flexible agreements with no lock-in periods. Try our service risk-free with no long-term commitments required.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> No lock-in periods</li>
+              <li><i data-lucide="check"></i> Cancel anytime</li>
+              <li><i data-lucide="check"></i> Adjust service as needed</li>
+              <li><i data-lucide="check"></i> Risk-free trial</li>
+            </ul>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="clock"></i>
+            </div>
+            <h3 class="service-detail-title">Save Time & Focus</h3>
+            <p class="service-detail-description">Free up valuable time to focus on customers and coffee quality. Eliminate the hassle of in-house laundry management.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Focus on customers</li>
+              <li><i data-lucide="check"></i> No laundry hassle</li>
+              <li><i data-lucide="check"></i> Staff efficiency</li>
+              <li><i data-lucide="check"></i> Better time management</li>
+            </ul>
+          </div>
+          
+          <div class="service-detail-card">
+            <div class="service-detail-icon">
+              <i data-lucide="trending-down"></i>
+            </div>
+            <h3 class="service-detail-title">Lower Overall Costs</h3>
+            <p class="service-detail-description">More economical than buying commercial equipment. No utility costs, maintenance, or unexpected repair expenses.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> No equipment costs</li>
+              <li><i data-lucide="check"></i> No utility bills</li>
+              <li><i data-lucide="check"></i> No maintenance</li>
+              <li><i data-lucide="check"></i> Predictable expenses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="service-category-section">
+      <div class="section-container">
+        <div class="service-category-header">
+          <h2>How Cafe Service Works</h2>
+          <p>Simple, straightforward process designed for busy coffee shops</p>
+        </div>
+        
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="process-step-number">1</div>
+            <h3 class="process-step-title">Schedule Collection</h3>
+            <p class="process-step-description">Choose collection times that work with your cafe's schedule - early morning or after closing.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">2</div>
+            <h3 class="process-step-title">We Collect</h3>
+            <p class="process-step-description">We pick up your soiled linens and provide clean bags for next collection.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">3</div>
+            <h3 class="process-step-title">Professional Cleaning</h3>
+            <p class="process-step-description">Items are professionally washed, dried, and folded using cafe-appropriate methods.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">4</div>
+            <h3 class="process-step-title">Quality Check</h3>
+            <p class="process-step-description">Every item is inspected to ensure it meets our high standards for cafes.</p>
+          </div>
+          
+          <div class="process-step">
+            <div class="process-step-number">5</div>
+            <h3 class="process-step-title">Delivery</h3>
+            <p class="process-step-description">Clean, fresh linens delivered back to your cafe within 24-48 hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Explore More Services</h2>
+          <p class="section-subtitle">Discover our complete range of laundry solutions</p>
+        </div>
+        
+        <div class="quick-links-grid">
+          <a href="../services/restaurant-linen/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="utensils"></i>
+            </div>
+            <h3 class="quick-link-title">Restaurant Services</h3>
+            <p class="quick-link-description">Table linens, chef apparel, and full restaurant laundry solutions</p>
+          </a>
+          
+          <a href="../services/hotel-linen/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="building"></i>
+            </div>
+            <h3 class="quick-link-title">Hotel Services</h3>
+            <p class="quick-link-description">Complete linen management for accommodations of all sizes</p>
+          </a>
+          
+          <a href="../coverage-map/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="map"></i>
+            </div>
+            <h3 class="quick-link-title">Coverage Areas</h3>
+            <p class="quick-link-description">See all London locations we serve with 24/7 collection</p>
+          </a>
+          
+          <a href="../contact/" class="quick-link-card">
+            <div class="quick-link-icon">
+              <i data-lucide="phone"></i>
+            </div>
+            <h3 class="quick-link-title">Get Quote</h3>
+            <p class="quick-link-description">Contact us for a personalized quote for your business</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Ready to Simplify Your Cafe Laundry?</h2>
+        <p>Join hundreds of London cafes who trust us with their laundry needs. Get a free, no-obligation quote today.</p>
+        <div class="cta-buttons">
+          <a href="../contact/" class="cta-button primary">
+            <i data-lucide="phone"></i>
+            Get Cafe Quote
+          </a>
+          <a href="tel:+442071234567" class="cta-button secondary">
+            <i data-lucide="phone-call"></i>
+            Call Us Now
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer"></div>
+  
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+
+    // Load header and footer components
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+              }
+            }, 100);
+          }
+        })
+        .catch(error => console.error('Error loading header:', error));
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          }
+        })
+        .catch(error => console.error('Error loading footer:', error));
+    }
+
+    // Scroll to section function
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // WhatsApp function
+    function handleWhatsAppClick() {
+      const phoneNumber = "442071234567";
+      const message = "Hi, I'm interested in your cafe wash and fold services. Can you provide more information and pricing?";
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+  </script>
+</body>
+</html>

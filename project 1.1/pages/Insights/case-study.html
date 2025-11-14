@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Case Studies - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover how we've helped businesses achieve pristine results.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --light: #f8fafc;
+      --dark: #1e293b;
+      --gray: #64748b;
+      --success: #10b981;
+    }
+    
+    /* Case Studies Hero Section */
+    .case-studies-hero {
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.9) 0%, rgba(59, 130, 246, 0.8) 100%), url('https://images.unsplash.com/photo-1582735689365-67f6c8daceda?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover;
+      color: white;
+      padding: 10rem 0 6rem;
+      text-align: center;
+      margin-top: 97px;
+    }
+    
+    .case-studies-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+    
+    .case-studies-hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    
+    /* Case Studies Content Section */
+    .case-studies-content {
+      padding: 5rem 0;
+    }
+    
+    .case-studies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    
+    .case-study-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+    
+    .case-study-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+    
+    .card-image {
+      height: 200px;
+      background-color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .image-placeholder {
+      color: var(--gray);
+      font-size: 14px;
+      text-align: center;
+    }
+    
+    .image-number {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--primary);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .card-content {
+      padding: 25px;
+    }
+    
+    .card-category {
+      display: inline-block;
+      background: var(--light);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+    
+    .card-excerpt {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .card-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 10px;
+      background: var(--light);
+      border-radius: 8px;
+    }
+    
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray);
+    }
+    
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    
+    .card-link:hover {
+      color: var(--primary-dark);
+    }
+    
+    /* Featured Case Study */
+    .featured-case-study {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 60px;
+    }
+    
+    .featured-content {
+      padding: 40px;
+    }
+    
+    .featured-badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .featured-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+    
+    .featured-excerpt {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+    
+    .btn-primary-custom {
+      background: var(--primary);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary-custom:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    /* Results Section */
+    .results-section {
+      background: var(--light);
+      padding: 80px 0;
+    }
+    
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    
+    .result-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    
+    .result-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .result-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      color: var(--primary);
+    }
+    
+    .result-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    
+    .result-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    /* Industries Section */
+    .industries-section {
+      padding: 80px 0;
+    }
+    
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .industry-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    
+    .industry-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .industry-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      color: var(--primary);
+    }
+    
+    .industry-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    
+    .industry-count {
+      color: var(--gray);
+      font-size: 14px;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .cta-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .cta-subtitle {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.125rem;
+      transition: all 0.3s ease;
+    }
+    
+    .cta-button.primary {
+      background: white;
+      color: var(--primary);
+    }
+    
+    .cta-button.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    /* Hero CTA buttons */
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .hero-cta-button {
+      padding: 1.25rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .hero-cta-button.primary {
+      background: white;
+      color: var(--primary);
+    }
+    
+    .hero-cta-button.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .hero-cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .case-studies-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .case-studies-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .featured-title {
+        font-size: 1.5rem;
+      }
+      
+      .cta-title {
+        font-size: 2rem;
+      }
+      
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .hero-cta-button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cta-button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div id="header"></div>
+  
+  <main>
+    <!-- Case Studies Hero Section -->
+    <section class="case-studies-hero">
+      <div class="container">
+        <div class="hero-badge">
+          <i data-lucide="file-text"></i>
+          <span>Success Stories</span>
+        </div>
+        <h1>Case Studies</h1>
+        <p>Discover how we've helped businesses across London achieve exceptional results with our premium laundry services.</p>
+        <div class="hero-cta-group">
+          <button class="hero-cta-button primary" onclick="scrollToSection('featured-case-study')">
+            <i data-lucide="trending-up"></i>
+            View Success Stories
+          </button>
+          <button class="hero-cta-button secondary" onclick="window.location.href='contact.html'">
+            <i data-lucide="phone"></i>
+            Start Your Success Story
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies Content Section -->
+    <section class="case-studies-content">
+      <div class="container">
+        <!-- Featured Case Study -->
+        <div id="featured-case-study" class="featured-case-study">
+          <div class="row g-0">
+            <div class="col-md-6">
+              <div class="card-image" style="height: 100%; min-height: 300px;">
+                <div class="image-number">F</div>
+                <div class="image-placeholder">
+                  <i data-lucide="image" width="64" height="64"></i>
+                  <p>Featured Case Study Image</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="featured-content">
+                <span class="featured-badge">Featured Success Story</span>
+                <h2 class="featured-title">Luxury Hotel Reduces Laundry Costs by 42%</h2>
+                <p class="featured-excerpt">Discover how a 5-star London hotel transformed their laundry operations, saving over £85,000 annually while improving linen quality and guest satisfaction scores.</p>
+                <div class="card-stats">
+                  <div class="stat-item">
+                    <div class="stat-value">42%</div>
+                    <div class="stat-label">Cost Reduction</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value">£85K</div>
+                    <div class="stat-label">Annual Savings</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value">94%</div>
+                    <div class="stat-label">Guest Satisfaction</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Months ROI</div>
+                  </div>
+                </div>
+                <a href="#" class="btn btn-primary-custom">Read Full Case Study</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mb-5">
+          <h2 class="h1 mb-3">Recent Success Stories</h2>
+          <p class="lead text-muted">Explore how we've helped businesses across various industries achieve exceptional results</p>
+        </div>
+        
+        <div class="case-studies-grid">
+          <!-- Case Study Card 1 -->
+          <div class="case-study-card">
+            <div class="card-image">
+              <div class="image-number">1</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Case Study Image</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Restaurant</span>
+              <h3 class="card-title">Fine Dining Chain Improves Table Linen Quality</h3>
+              <p class="card-excerpt">How we helped a premium restaurant group maintain impeccable table presentation while reducing linen replacement costs.</p>
+              <div class="card-stats">
+                <div class="stat-item">
+                  <div class="stat-value">35%</div>
+                  <div class="stat-label">Longer Linen Life</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">28%</div>
+                  <div class="stat-label">Cost Savings</div>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read Case Study
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Case Study Card 2 -->
+          <div class="case-study-card">
+            <div class="card-image">
+              <div class="image-number">2</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Case Study Image</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Healthcare</span>
+              <h3 class="card-title">Hospital Achieves 100% NHS Compliance</h3>
+              <p class="card-excerpt">Our specialized healthcare laundry solution helped a London hospital meet all NHS hygiene standards while improving efficiency.</p>
+              <div class="card-stats">
+                <div class="stat-item">
+                  <div class="stat-value">100%</div>
+                  <div class="stat-label">Compliance</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">40%</div>
+                  <div class="stat-label">Faster Turnaround</div>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read Case Study
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Case Study Card 3 -->
+          <div class="case-study-card">
+            <div class="card-image">
+              <div class="image-number">3</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Case Study Image</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Gym & Spa</span>
+              <h3 class="card-title">Premium Fitness Center Enhances Member Experience</h3>
+              <p class="card-excerpt">How consistent towel quality and availability improved member satisfaction scores at a luxury London fitness club.</p>
+              <div class="card-stats">
+                <div class="stat-item">
+                  <div class="stat-value">92%</div>
+                  <div class="stat-label">Member Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">55%</div>
+                  <div class="stat-label">Reduced Complaints</div>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read Case Study
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Case Study Card 4 -->
+          <div class="case-study-card">
+            <div class="card-image">
+              <div class="image-number">4</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Case Study Image</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Corporate</span>
+              <h3 class="card-title">Office Complex Implements Sustainable Laundry</h3>
+              <p class="card-excerpt">How we helped a corporate client reduce their environmental impact while maintaining premium uniform standards.</p>
+              <div class="card-stats">
+                <div class="stat-item">
+                  <div class="stat-value">65%</div>
+                  <div class="stat-label">Water Savings</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">30%</div>
+                  <div class="stat-label">Energy Reduction</div>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read Case Study
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Case Study Card 5 -->
+          <div class="case-study-card">
+            <div class="card-image">
+              <div class="image-number">5</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Case Study Image</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Education</span>
+              <h3 class="card-title">University Improves Student Accommodation Standards</h3>
+              <p class="card-excerpt">Our comprehensive linen service helped a London university enhance student living experience across multiple halls of residence.</p>
+              <div class="card-stats">
+                <div class="stat-item">
+                  <div class="stat-value">88%</div>
+                  <div class="stat-label">Student Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">25%</div>
+                  <div class="stat-label">Operational Efficiency</div>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read Case Study
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Case Study Card 6 -->
+          <div class="case-study-card">
+            <div class="card-image">
+              <div class="image-number">6</div>
+              <div class="image-placeholder">
+                <i data-lucide="image" width="48" height="48"></i>
+                <p>Case Study Image</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <span class="card-category">Event Venue</span>
+              <h3 class="card-title">Conference Center Handles Peak Demand Seamlessly</h3>
+              <p class="card-excerpt">How our scalable solution helped a major events venue manage fluctuating linen demands during high-profile conferences.</p>
+              <div class="card-stats">
+                <div class="stat-item">
+                  <div class="stat-value">99.8%</div>
+                  <div class="stat-label">Uptime</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">3x</div>
+                  <div class="stat-label">Capacity Handling</div>
+                </div>
+              </div>
+              <a href="#" class="card-link">
+                Read Case Study
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mt-5">
+          <a href="#" class="btn btn-outline-primary btn-lg">View All Case Studies</a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Results Section -->
+    <section class="results-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="h1 mb-3">Proven Results</h2>
+          <p class="lead text-muted">Our clients consistently achieve measurable improvements in their operations</p>
+        </div>
+        
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-icon">
+              <i data-lucide="trending-down"></i>
+            </div>
+            <div class="result-value">35%</div>
+            <div class="result-label">Average Cost Reduction</div>
+          </div>
+          
+          <div class="result-card">
+            <div class="result-icon">
+              <i data-lucide="clock"></i>
+            </div>
+            <div class="result-value">50%</div>
+            <div class="result-label">Faster Turnaround</div>
+          </div>
+          
+          <div class="result-card">
+            <div class="result-icon">
+              <i data-lucide="thumbs-up"></i>
+            </div>
+            <div class="result-value">94%</div>
+            <div class="result-label">Client Satisfaction</div>
+          </div>
+          
+          <div class="result-card">
+            <div class="result-icon">
+              <i data-lucide="refresh-cw"></i>
+            </div>
+            <div class="result-value">12</div>
+            <div class="result-label">Months Average ROI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Industries Section -->
+    <section class="industries-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="h1 mb-3">Industries We Serve</h2>
+          <p class="lead text-muted">We have success stories across diverse business sectors</p>
+        </div>
+        
+        <div class="industries-grid">
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i data-lucide="building"></i>
+            </div>
+            <h3 class="industry-name">Hotels</h3>
+            <div class="industry-count">24 Case Studies</div>
+          </div>
+          
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i data-lucide="utensils"></i>
+            </div>
+            <h3 class="industry-name">Restaurants</h3>
+            <div class="industry-count">18 Case Studies</div>
+          </div>
+          
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i data-lucide="heart"></i>
+            </div>
+            <h3 class="industry-name">Healthcare</h3>
+            <div class="industry-count">12 Case Studies</div>
+          </div>
+          
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i data-lucide="dumbbell"></i>
+            </div>
+            <h3 class="industry-name">Gyms & Spas</h3>
+            <div class="industry-count">15 Case Studies</div>
+          </div>
+          
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i data-lucide="graduation-cap"></i>
+            </div>
+            <h3 class="industry-name">Education</h3>
+            <div class="industry-count">8 Case Studies</div>
+          </div>
+          
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i data-lucide="briefcase"></i>
+            </div>
+            <h3 class="industry-name">Corporate</h3>
+            <div class="industry-count">10 Case Studies</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="cta-title">Ready to Write Your Success Story?</h2>
+        <p class="cta-subtitle">Join hundreds of London businesses who have transformed their laundry operations with our premium services.</p>
+        <div class="cta-buttons">
+          <a href="contact.html" class="cta-button primary">
+            <i data-lucide="phone"></i>
+            Start Your Case Study
+          </a>
+          <a href="tel:+442012345678" class="cta-button secondary">
+            <i data-lucide="phone-call"></i>
+            Speak With Our Team
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency-service-section">
+      <div class="section-container">
+        <div class="emergency-service-content">
+          <div class="emergency-icon-wrapper">
+            <i data-lucide="phone"></i>
+          </div>
+          <div class="emergency-text">
+            <h3 class="emergency-title">Need More Information?</h3>
+            <p class="emergency-description">Contact us today and speak with one of our team members.</p>
+          </div>
+          <div class="emergency-actions">
+            <a href="tel:+442071234567" class="emergency-call-button">
+              <i data-lucide="phone"></i>
+              Call Now
+            </a>
+            <button class="emergency-whatsapp-button" onclick="handleWhatsAppClick()">
+              <i data-lucide="message-circle"></i>
+              WhatsApp Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer"></div>
+  
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/script.js"></script>
+  
+  <script>
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              initMegaMenus();
+              initMobileMenu();
+              initCoverageTabs();
+              if (typeof lucide !== 'undefined') lucide.createIcons();
+            }, 100);
+          }
+        });
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        });
+    }
+    
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      setTimeout(() => initOffcanvasListeners(), 500);
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

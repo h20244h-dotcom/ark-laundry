@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contract Care - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Long-term partnership solutions for your business.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="homepage">
+  
+  <div id="header"></div>
+  
+  <main>
+    <section class="hero-section" style="padding: 100px 0 60px;">
+      <div class="hero-content" style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <div class="hero-badge">
+          <i data-lucide="file-text"></i>
+          <span>About Us</span>
+        </div>
+        <h1 class="hero-headline active">Contract Care</h1>
+        <p class="hero-subheadline">Long-term partnership solutions for your business.</p>
+      </div>
+    </section>
+
+    <section class="services-section">
+      <div class="section-container">
+        <div style="max-width: 800px; margin: 0 auto; padding: 40px 20px;">
+          <p style="font-size: 18px; line-height: 1.8; color: #64748b; margin-bottom: 30px;">
+            This page is under development. Please check back soon for more information about Contract Care.
+          </p>
+          <p style="font-size: 18px; line-height: 1.8; color: #64748b;">
+            For immediate assistance, please contact us at <a href="tel:+442071234567">+44 20 7123 4567</a> or use our WhatsApp service.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency-service-section">
+      <div class="section-container">
+        <div class="emergency-service-content">
+          <div class="emergency-icon-wrapper">
+            <i data-lucide="phone"></i>
+          </div>
+          <div class="emergency-text">
+            <h3 class="emergency-title">Need More Information?</h3>
+            <p class="emergency-description">Contact us today and speak with one of our team members.</p>
+          </div>
+          <div class="emergency-actions">
+            <a href="tel:+442071234567" class="emergency-call-button">
+              <i data-lucide="phone"></i>
+              Call Now
+            </a>
+            <button class="emergency-whatsapp-button" onclick="handleWhatsAppClick()">
+              <i data-lucide="message-circle"></i>
+              WhatsApp Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer"></div>
+  
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/script.js"></script>
+  
+  <script>
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              initMegaMenus();
+              initMobileMenu();
+              initCoverageTabs();
+              if (typeof lucide !== 'undefined') lucide.createIcons();
+            }, 100);
+          }
+        });
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        });
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      setTimeout(() => initOffcanvasListeners(), 500);
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

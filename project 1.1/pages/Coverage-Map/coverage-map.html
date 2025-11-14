@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coverage Map - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="We serve over 50+ locations across London and South East England with 24/7 collection and delivery.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="coverage-map.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <style>
+    /* Coverage Map Theme */
+    .coverage-map-theme {
+      background: 
+        linear-gradient(90deg, transparent 99%, rgba(59, 130, 246, 0.02) 99%) 0 0 / 60px 60px,
+        linear-gradient(0deg, transparent 99%, rgba(59, 130, 246, 0.02) 99%) 0 0 / 60px 60px;
+      background-color: white;
+    }
+
+    /* Hero Section Fix */
+    .coverage-map-theme .enhanced-hero {
+      background: white;
+      position: relative;
+      padding-top: 120px; /* 97px header + extra spacing */
+      isolation: isolate;
+    }
+
+    .coverage-map-theme .hero-background-lines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, transparent 99%, rgba(59, 130, 246, 0.03) 99%) 0 0 / 80px 80px,
+        linear-gradient(0deg, transparent 99%, rgba(59, 130, 246, 0.03) 99%) 0 0 / 80px 80px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.3;
+    }
+
+    .coverage-map-theme .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Badge Styling */
+    .coverage-map-theme .hero-badge {
+      background: rgba(59, 130, 246, 0.1);
+      color: #3b82f6;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      position: relative;
+      z-index: 3;
+    }
+
+    .coverage-map-theme .hero-badge i {
+      color: #3b82f6;
+    }
+
+    .coverage-map-theme .hero-headline,
+    .coverage-map-theme .hero-subheadline,
+    .coverage-map-theme .image-placeholder,
+    .coverage-map-theme .location-filters {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Section Connectors */
+    .coverage-map-theme .section-connector {
+      background: #3b82f6;
+      border-color: #3b82f6;
+    }
+
+    .coverage-map-theme .section-connector i {
+      color: white;
+    }
+
+    /* Stats Cards */
+    .coverage-map-theme .stat-card {
+      border-left: 4px solid #3b82f6;
+    }
+
+    /* Highlight Cards */
+    .coverage-map-theme .highlight-card {
+      border-left: 4px solid #3b82f6;
+    }
+
+    .coverage-map-theme .highlight-icon {
+      color: #3b82f6;
+    }
+
+    /* Coverage Areas Grid */
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .area-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border: 1px solid #f1f5f9;
+      transition: transform 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .area-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .area-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .area-card.central::before { background: linear-gradient(90deg, #dc2626, #ef4444); }
+    .area-card.greater::before { background: linear-gradient(90deg, #059669, #10b981); }
+    .area-card.outer::before { background: linear-gradient(90deg, #7c3aed, #8b5cf6); }
+
+    .area-card i {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+    }
+
+    .area-card.central i { color: #dc2626; }
+    .area-card.greater i { color: #10b981; }
+    .area-card.outer i { color: #7c3aed; }
+
+    /* Network Focus Section */
+    .network-section {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      text-align: center;
+    }
+
+    /* Service Areas Visual */
+    .coverage-areas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .coverage-tag {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      border: 2px solid #e2e8f0;
+      font-weight: 500;
+      color: #475569;
+      transition: all 0.2s ease;
+    }
+
+    .coverage-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .coverage-tag.central { border-color: #dc2626; color: #dc2626; }
+    .coverage-tag.greater { border-color: #10b981; color: #10b981; }
+    .coverage-tag.outer { border-color: #7c3aed; color: #7c3aed; }
+
+    /* Service Network Grid */
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .network-item {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .network-item i {
+      width: 40px;
+      height: 40px;
+      color: #3b82f6;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body class="coverage-page-body coverage-map-theme">
+  
+  <div id="header"></div>
+  
+  <main style="margin-top: 97px;"> <!-- Fixed margin for header -->
+    <!-- COVERAGE MAP HERO -->
+    <section class="hero-section enhanced-hero coverage-map-hero">
+      <div class="hero-background-lines"></div>
+      <div class="hero-content" style="max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 2;">
+        <div class="hero-badge">
+          <i data-lucide="map"></i>
+          <span>Complete Service Coverage</span>
+        </div>
+        <h1 class="hero-headline active">London's Most Comprehensive Laundry Network</h1>
+        <p class="hero-subheadline">Serving 50+ locations across London and South East England with 24/7 collection and delivery. From Central London luxury establishments to Outer London communities.</p>
+        
+        <!-- HERO IMAGE PLACEHOLDER - LONDON OVERVIEW -->
+        <div class="image-placeholder">
+          <div class="placeholder-number">1</div>
+          <i data-lucide="globe" class="placeholder-icon"></i>
+          <span style="margin-left: 0.5rem; color: #64748b;">London Coverage Overview Map</span>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="location-filters">
+          <input type="text" id="locationSearch" placeholder="Search all locations..." class="search-input">
+          <select id="areaFilter" class="area-filter">
+            <option value="">All Areas</option>
+            <option value="central-london">Central London</option>
+            <option value="greater-london">Greater London</option>
+            <option value="outer-london">Outer London</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- COVERAGE MAP STATS -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="arrow-down"></i>
+      </div>
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Service Locations</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">3</div>
+            <div class="stat-label">London Zones</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Collection & Delivery</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Businesses Served</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COVERAGE AREAS OVERVIEW -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="map-pinned"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Our Complete Coverage Areas</h2>
+          <p class="section-subtitle">Comprehensive service across all London zones and beyond</p>
+        </div>
+        
+        <div class="areas-grid">
+          <div class="area-card central">
+            <i data-lucide="crown"></i>
+            <h3>Central London</h3>
+            <p>Luxury hotels, Michelin restaurants, and premium establishments in Westminster, Camden, Islington, and Southwark.</p>
+            <div style="margin-top: 1rem;">
+              <span class="service-tag">5-Star Hotels</span>
+              <span class="service-tag">Fine Dining</span>
+              <span class="service-tag">Luxury Care</span>
+            </div>
+            <a href="../london-areas/" class="btn-primary" style="margin-top: 1rem; display: inline-block;">
+              Explore Central London
+            </a>
+          </div>
+          
+          <div class="area-card greater">
+            <i data-lucide="trending-up"></i>
+            <h3>Greater London</h3>
+            <p>Business districts, commercial hubs, and expanding communities beyond central zones including Canary Wharf and Stratford.</p>
+            <div style="margin-top: 1rem;">
+              <span class="service-tag">Business Hubs</span>
+              <span class="service-tag">Commercial</span>
+              <span class="service-tag">Scalable</span>
+            </div>
+            <a href="../greater-london/" class="btn-primary" style="margin-top: 1rem; display: inline-block;">
+              Explore Greater London
+            </a>
+          </div>
+          
+          <div class="area-card outer">
+            <i data-lucide="map-pin"></i>
+            <h3>Outer London</h3>
+            <p>Communities, suburban businesses, and home counties including Oxford, Reading, Brighton, Guildford, and Cambridge.</p>
+            <div style="margin-top: 1rem;">
+              <span class="service-tag">Communities</span>
+              <span class="service-tag">Regional</span>
+              <span class="service-tag">Flexible</span>
+            </div>
+            <a href="../outer-london/" class="btn-primary" style="margin-top: 1rem; display: inline-block;">
+              Explore Outer London
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NETWORK FOCUS -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="network"></i>
+      </div>
+      <div class="section-container">
+        <div class="network-section">
+          <i data-lucide="globe" style="width: 48px; height: 48px; color: #3b82f6; margin-bottom: 1rem;"></i>
+          <h2>London's Most Connected Laundry Network</h2>
+          <p style="max-width: 600px; margin: 0 auto; color: #64748b;">
+            With strategic locations across all London zones, we ensure no business is too far from premium laundry service. 
+            Our integrated network means consistent quality wherever you are.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE COVERAGE VISUAL -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="layers"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Service Coverage Areas</h2>
+          <p class="section-subtitle">Comprehensive reach across London and surrounding regions</p>
+        </div>
+        
+        <div class="coverage-areas">
+          <div class="coverage-tag central">Westminster</div>
+          <div class="coverage-tag central">Camden</div>
+          <div class="coverage-tag central">Islington</div>
+          <div class="coverage-tag central">Southwark</div>
+          <div class="coverage-tag greater">Canary Wharf</div>
+          <div class="coverage-tag greater">Stratford</div>
+          <div class="coverage-tag greater">King's Cross</div>
+          <div class="coverage-tag outer">Oxford</div>
+          <div class="coverage-tag outer">Reading</div>
+          <div class="coverage-tag outer">Brighton</div>
+          <div class="coverage-tag outer">Guildford</div>
+          <div class="coverage-tag outer">Cambridge</div>
+        </div>
+
+        <!-- COVERAGE MAP PLACEHOLDER -->
+        <div class="image-placeholder map-placeholder" style="margin-top: 2rem;">
+          <div class="placeholder-number">2</div>
+          <i data-lucide="map" class="placeholder-icon"></i>
+          <span style="margin-left: 0.5rem; color: #64748b;">Interactive London Coverage Map</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- NETWORK BENEFITS -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="check-circle"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Benefits of Our Network Coverage</h2>
+          <p class="section-subtitle">Why choose London's most comprehensive laundry service</p>
+        </div>
+        
+        <div class="network-grid">
+          <div class="network-item">
+            <i data-lucide="shield"></i>
+            <div>Consistent Quality</div>
+          </div>
+          <div class="network-item">
+            <i data-lucide="clock"></i>
+            <div>Faster Response</div>
+          </div>
+          <div class="network-item">
+            <i data-lucide="truck"></i>
+            <div>Optimized Routes</div>
+          </div>
+          <div class="network-item">
+            <i data-lucide="phone"></i>
+            <div>Single Point of Contact</div>
+          </div>
+          <div class="network-item">
+            <i data-lucide="scale"></i>
+            <div>Volume Pricing</div>
+          </div>
+          <div class="network-item">
+            <i data-lucide="award"></i>
+            <div>Unified Standards</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE BENEFITS -->
+    <section class="content-section">
+      <div class="section-connector">
+        <i data-lucide="zap"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Why Our Coverage Matters</h2>
+          <p class="section-subtitle">Strategic advantages of London's most extensive laundry network</p>
+        </div>
+        
+        <div class="service-highlights">
+          <div class="highlight-card">
+            <i data-lucide="map-pinned" class="highlight-icon"></i>
+            <h4>Strategic Locations</h4>
+            <p>Service points positioned for maximum coverage and efficiency</p>
+          </div>
+          <div class="highlight-card">
+            <i data-lucide="refresh-cw" class="highlight-icon"></i>
+            <h4>Seamless Transfers</h4>
+            <p>Move between zones without changing service providers</p>
+          </div>
+          <div class="highlight-card">
+            <i data-lucide="users" class="highlight-icon"></i>
+            <h4>Unified Account Management</h4>
+            <p>Single point of contact for all your locations</p>
+          </div>
+          <div class="highlight-card">
+            <i data-lucide="bar-chart" class="highlight-icon"></i>
+            <h4>Consistent Reporting</h4>
+            <p>Unified analytics across all your business locations</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL LOCATION CARDS SECTION -->
+    <section class="content-section locations-section">
+      <div class="section-connector">
+        <i data-lucide="list"></i>
+      </div>
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">All Our Service Locations</h2>
+          <p class="section-subtitle">Browse our complete network across London and South East England</p>
+        </div>
+        
+        <div class="location-grid" id="locationGrid">
+          <div class="loading-spinner">
+            <i data-lucide="loader-2" class="spinning"></i>
+            <span>Loading all locations...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY SERVICE SECTION -->
+    <section class="emergency-service-section content-section">
+      <div class="section-connector">
+        <i data-lucide="phone"></i>
+      </div>
+      <div class="section-container">
+        <div class="emergency-service-content">
+          <div class="emergency-icon-wrapper">
+            <i data-lucide="phone"></i>
+          </div>
+          <div class="emergency-text">
+            <h3 class="emergency-title">Need Service Anywhere in Our Coverage Area?</h3>
+            <p class="emergency-description">Our network ensures we can serve you no matter where you're located in London or surrounding areas.</p>
+          </div>
+          <div class="emergency-actions">
+            <a href="tel:+442071234567" class="emergency-call-button">
+              <i data-lucide="phone"></i>
+              Call Network Hotline
+            </a>
+            <button class="emergency-whatsapp-button" onclick="handleWhatsAppClick()">
+              <i data-lucide="message-circle"></i>
+              WhatsApp Network Support
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING MODAL -->
+  <div class="location-modal" id="locationModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-container">
+      <div class="modal-content" role="dialog" aria-labelledby="modalTitle">
+        <button class="close-modal" aria-label="Close location details">
+          <i data-lucide="x"></i>
+        </button>
+        
+        <div class="location-details" id="locationDetails">
+          <!-- Dynamic content loaded from JSON -->
+        </div>
+      </div>
+      
+      <!-- Sticky Sidebar Navigator -->
+      <div class="location-navigator" id="locationNavigator">
+        <div class="nav-header">
+          <h4>All Locations</h4>
+        </div>
+        <div class="location-list" id="locationList">
+          <!-- Dynamic navigation items -->
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="footer"></div>
+  
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+
+<!-- Load scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- MANUAL HEADER/FOOTER -->
+<script>
+    // Manual header/footer load
+    fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('header').innerHTML = data;
+            console.log('✅ Header loaded');
+            
+            // Initialize Lucide icons
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            
+            // MANUALLY INITIALIZE MEGA MENUS
+            setTimeout(() => {
+                initMegaMenusManually();
+            }, 500);
+        });
+
+    fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('footer').innerHTML = data;
+            console.log('✅ Footer loaded');
+        });
+</script>
+
+<!-- MANUAL MEGA MENU INITIALIZATION -->
+<script>
+    function initMegaMenusManually() {
+        console.log('🔍 MANUAL: Initializing mega menus...');
+        
+        const megaTriggers = document.querySelectorAll('.mega-menu-trigger');
+        console.log('🔍 Found mega menu triggers:', megaTriggers.length);
+        
+        megaTriggers.forEach(trigger => {
+            const megaId = trigger.getAttribute('data-mega');
+            const megaMenu = document.getElementById(`${megaId}-mega`);
+            const navItem = trigger.closest('.nav-item-with-mega');
+            
+            console.log('🔍 Processing mega menu:', megaId, 'Found menu:', !!megaMenu);
+            
+            if (megaMenu && navItem) {
+                // Show mega menu on hover
+                navItem.addEventListener('mouseenter', function() {
+                    console.log('🔍 Mouse enter on:', megaId);
+                    
+                    // Close all other mega menus
+                    document.querySelectorAll('.mega-menu').forEach(menu => {
+                        menu.classList.remove('active');
+                    });
+                    document.querySelectorAll('.nav-item-with-mega').forEach(item => {
+                        item.classList.remove('menu-active');
+                    });
+                    
+                    // Open this mega menu
+                    megaMenu.classList.add('active');
+                    navItem.classList.add('menu-active');
+                });
+                
+                // Close when leaving
+                navItem.addEventListener('mouseleave', function(e) {
+                    const relatedTarget = e.relatedTarget;
+                    if (!megaMenu.contains(relatedTarget)) {
+                        setTimeout(() => {
+                            if (!megaMenu.matches(':hover') && !navItem.matches(':hover')) {
+                                megaMenu.classList.remove('active');
+                                navItem.classList.remove('menu-active');
+                            }
+                        }, 100);
+                    }
+                });
+                
+                megaMenu.addEventListener('mouseleave', function(e) {
+                    const relatedTarget = e.relatedTarget;
+                    if (!navItem.contains(relatedTarget)) {
+                        setTimeout(() => {
+                            if (!megaMenu.matches(':hover') && !navItem.matches(':hover')) {
+                                megaMenu.classList.remove('active');
+                                navItem.classList.remove('menu-active');
+                            }
+                        }, 100);
+                    }
+                });
+            }
+        });
+        
+        // Close mega menus when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-item-with-mega') && !e.target.closest('.mega-menu')) {
+                document.querySelectorAll('.mega-menu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+                document.querySelectorAll('.nav-item-with-mega').forEach(item => {
+                    item.classList.remove('menu-active');
+                });
+            }
+        });
+        
+        // Initialize mobile menu
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        if (mobileMenuButton && mobileNav) {
+            mobileMenuButton.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+                
+                const menuIcon = document.getElementById('menuIcon');
+                if (menuIcon) {
+                    const isActive = mobileNav.classList.contains('active');
+                    menuIcon.setAttribute('data-lucide', isActive ? 'x' : 'menu');
+                    if (typeof lucide !== 'undefined') {
+                        lucide.createIcons();
+                    }
+                }
+            });
+        }
+        
+        console.log('✅ Manual mega menu initialization complete');
+    }
+</script>
+
+<!-- HEADER SCROLL FUNCTIONALITY -->
+<script>
+    function initHeaderScroll() {
+        console.log('🔍 Initializing header scroll functionality...');
+        
+        let lastScrollTop = 0;
+        let isScrolling;
+
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.nav-container');
+            const revealZone = document.querySelector('.header-reveal-zone');
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Clear timeout for scroll end detection
+            window.clearTimeout(isScrolling);
+            
+            // Hide/Show header based on scroll direction
+            if (currentScroll > lastScrollTop && currentScroll > 100) {
+                // Scrolling down - hide header and move content up
+                if (nav) nav.classList.add('hidden');
+                if (revealZone) revealZone.classList.add('active');
+                if (document.querySelector('main')) {
+                    document.querySelector('main').style.marginTop = '0px';
+                }
+            } else {
+                // Scrolling up - show header and move content down
+                if (nav) nav.classList.remove('hidden');
+                if (revealZone) revealZone.classList.remove('active');
+                if (document.querySelector('main')) {
+                    document.querySelector('main').style.marginTop = '97px';
+                }
+            }
+            
+            // Add scrolled class for styling
+            if (nav) {
+                if (currentScroll > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            }
+            
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+            
+            // Detect scroll end
+            isScrolling = setTimeout(function() {
+                // Close any open mega menus when scroll stops
+                document.querySelectorAll('.mega-menu.active').forEach(menu => {
+                    if (!menu.matches(':hover')) {
+                        menu.classList.remove('active');
+                        const navItem = document.querySelector('.nav-item-with-mega.menu-active');
+                        if (navItem) navItem.classList.remove('menu-active');
+                    }
+                });
+            }, 150);
+        });
+
+        console.log('✅ Header scroll functionality initialized');
+    }
+
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(initHeaderScroll, 1000);
+    });
+</script>
+
+<!-- COVERAGE MAP SPA SYSTEM -->
+<script src="coverage-map.js"></script>
+
+<script>
+    // Coverage Map specific functionality
+    function handleWhatsAppClick() {
+        const phoneNumber = "442071234567";
+        const message = "Hi, I'm interested in your laundry services across London. Can you provide information about your coverage areas?";
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+    }
+
+    // Initialize Coverage Map SPA
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('📍 COVERAGE MAP: Initializing main coverage page');
+        
+        // The CoverageMapSPA from coverage-map.js will handle:
+        // - Loading all locations
+        // - Search and filtering
+        // - Modal functionality
+        // - Deep linking
+        
+        if (window.coverageMapSPA) {
+            console.log('📍 COVERAGE MAP: SPA system ready');
+        }
+    });
+
+    // Test if components can be loaded
+    fetch('../../components/header.html')
+      .then(response => {
+        if (!response.ok) {
+          console.error('❌ Cannot load header from ../../components/header.html');
+          console.error('❌ HTTP Status:', response.status);
+        } else {
+          console.log('✅ Header path is correct');
+        }
+      })
+      .catch(error => {
+        console.error('❌ Network error loading header:', error);
+      });
+</script>
+</body>
+</html>

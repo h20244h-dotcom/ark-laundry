@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us - London Premium Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with London Premium Laundry. Call, email, or WhatsApp us for quotes and inquiries.">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+  
+  <div id="header"></div>
+  
+  <main>
+    <section class="hero-section" style="padding: 100px 0 60px;">
+      <div class="hero-content" style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <h1 class="hero-headline active">Get In Touch</h1>
+        <p class="hero-subheadline">Ready to experience premium laundry service? Contact us today for a customized quote.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="section-container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3 class="contact-info-title">Contact Information</h3>
+            <p class="contact-info-description">Reach out to us through any of these channels. We're here to help your business succeed.</p>
+            <div class="contact-methods">
+              <a href="tel:+442071234567" class="contact-method">
+                <i data-lucide="phone"></i>
+                <div>
+                  <div class="contact-method-label">Phone</div>
+                  <div class="contact-method-value">+44 20 7123 4567</div>
+                </div>
+              </a>
+              <a href="tel:+442071234567" class="contact-method emergency">
+                <i data-lucide="alert-circle"></i>
+                <div>
+                  <div class="contact-method-label">24/7 Emergency Hotline</div>
+                  <div class="contact-method-value">+44 20 7123 4567</div>
+                </div>
+              </a>
+              <a href="mailto:info@londonpremiumlaundry.co.uk" class="contact-method">
+                <i data-lucide="mail"></i>
+                <div>
+                  <div class="contact-method-label">Email</div>
+                  <div class="contact-method-value">info@londonpremiumlaundry.co.uk</div>
+                </div>
+              </a>
+              <button class="contact-method whatsapp-method" onclick="handleWhatsAppClick()">
+                <i data-lucide="message-circle"></i>
+                <div>
+                  <div class="contact-method-label">WhatsApp Business</div>
+                  <div class="contact-method-value">Chat with us instantly</div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div class="contact-form-container">
+            <h3 class="contact-form-title">Request a Quote</h3>
+            <form class="contact-form" onsubmit="handleFormSubmit(event)">
+              <div class="form-group">
+                <label for="name" class="form-label">Business Name *</label>
+                <input type="text" id="name" class="form-input" placeholder="Your hotel or restaurant name" required>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone Number *</label>
+                <input type="tel" id="phone" class="form-input" placeholder="+44" required>
+              </div>
+              <div class="form-group">
+                <label for="service" class="form-label">Service Interested In</label>
+                <select id="service" class="form-input">
+                  <option value="">Select a service</option>
+                  <option value="hotel">Hotel Linen Services</option>
+                  <option value="restaurant">Restaurant Laundry Solutions</option>
+                  <option value="gym">Gym & Spa Towel Management</option>
+                  <option value="eco">Eco-Friendly Cleaning</option>
+                  <option value="247">24/7 Collection & Delivery</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" class="form-textarea" rows="4" placeholder="Tell us about your laundry needs..."></textarea>
+              </div>
+              <button type="submit" class="form-submit-button">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer"></div>
+  
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/script.js"></script>
+  
+  <script>
+    function loadComponents() {
+      fetch('../../components/header.html')
+        .then(response => response.text())
+        .then(data => {
+          const headerContainer = document.getElementById('header');
+          if (headerContainer) {
+            headerContainer.innerHTML = data;
+            setTimeout(() => {
+              initMegaMenus();
+              initMobileMenu();
+              initCoverageTabs();
+              if (typeof lucide !== 'undefined') lucide.createIcons();
+            }, 100);
+          }
+        });
+      
+      fetch('../../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          const footerContainer = document.getElementById('footer');
+          if (footerContainer) {
+            footerContainer.innerHTML = data;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        });
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComponents();
+      setTimeout(() => initOffcanvasListeners(), 500);
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

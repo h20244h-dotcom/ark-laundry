@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>London Premium Laundry - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="London's premier B2B laundry service for hotels, restaurants, gyms & spas. 24/7 collection, eco-friendly cleaning, and London-wide coverage. Trusted by 200+ businesses since 2009.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://londonpremiumlaundry.co.uk/">
+  
+  <!-- Bootstrap CSS FIRST -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Your Custom CSS AFTER Bootstrap -->
+  <link rel="stylesheet" href="assets/style.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="homepage">
+  
+  <!-- Header Container -->
+  <div id="header"></div>
+  
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section hero-image-overlay">
+      <!-- Hero Background Image Placeholder -->
+      <div class="hero-image-placeholder">
+        <i data-lucide="image" class="hero-image-placeholder-icon"></i>
+      </div>
+      <!-- When ready, replace placeholder with:
+      <picture>
+        <source srcset="assets/images/hero/hero-homepage.webp" type="image/webp">
+        <source srcset="assets/images/hero/hero-homepage.jpg" type="image/jpeg">
+        <img src="assets/images/hero/hero-homepage.jpg" alt="London Premium Laundry - Commercial Laundry Services" class="responsive-image">
+      </picture>
+      -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="award"></i>
+          <span>London's Premier B2B Laundry Service</span>
+        </div>
+        <div class="rotating-headlines">
+          <h1 class="hero-headline active">Luxury Laundry Solutions for London's Finest Hotels & Restaurants</h1>
+          <h1 class="hero-headline">24/7 Premium Laundry Service for London's Hospitality Industry</h1>
+          <h1 class="hero-headline">Eco-Friendly Commercial Laundry Trusted by 200+ Businesses</h1>
+          <h1 class="hero-headline">London's Most Reliable Commercial Laundry Partner Since 2009</h1>
+          <h1 class="hero-headline">Five-Star Laundry Services for Luxury Hotels & Fine Dining</h1>
+          <h1 class="hero-headline">Emergency Laundry Solutions When You Need Them Most</h1>
+        </div>
+        <p class="hero-subheadline">
+          ISO 9001:2015 certified quality trusted by 200+ London hotels, restaurants, gyms, and spas. 24/7 collection & delivery with FSA-compliant processes. 40-50% water savings through eco-friendly technology. RFID tracking provides real-time inventory visibility. Same-day emergency service available.
+        </p>
+        <div class="hero-cta-group">
+          <button class="hero-cta-button primary" onclick="handleGetQuote()">
+            Get Business Quote
+            <i data-lucide="chevron-right" class="cta-icon"></i>
+          </button>
+          <button class="hero-cta-button secondary" onclick="handleWhatsAppClick()">
+            <i data-lucide="message-circle" class="cta-icon"></i>
+            WhatsApp Us
+          </button>
+        </div>
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <i data-lucide="award"></i>
+            <span>ISO 9001:2015 Certified</span>
+          </div>
+          <div class="trust-badge">
+            <i data-lucide="shield-check"></i>
+            <span>FSA Compliant</span>
+          </div>
+          <div class="trust-badge">
+            <i data-lucide="leaf"></i>
+            <span>40% Water Savings</span>
+          </div>
+          <div class="trust-badge">
+            <i data-lucide="clock"></i>
+            <span>24/7 Service</span>
+          </div>
+          <div class="trust-badge">
+            <i data-lucide="users"></i>
+            <span>200+ Clients</span>
+          </div>
+          <div class="trust-badge">
+            <i data-lucide="calendar"></i>
+            <span>15+ Years</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCROLLING CLIENT LOGOS -->
+    <section class="client-logos-section">
+      <div class="section-container">
+        <p class="client-logos-title">Trusted by London's Premier Hospitality Brands</p>
+        <div class="scrolling-logos-container">
+          <div class="scrolling-logos">
+            <div class="client-logo-placeholder">The Savoy</div>
+            <div class="client-logo-placeholder">Claridge's</div>
+            <div class="client-logo-placeholder">The Ritz</div>
+            <div class="client-logo-placeholder">Equinox</div>
+            <div class="client-logo-placeholder">Soho House</div>
+            <div class="client-logo-placeholder">Rosewood</div>
+            <div class="client-logo-placeholder">The Savoy</div>
+            <div class="client-logo-placeholder">Claridge's</div>
+            <div class="client-logo-placeholder">The Ritz</div>
+            <div class="client-logo-placeholder">Equinox</div>
+            <div class="client-logo-placeholder">Soho House</div>
+            <div class="client-logo-placeholder">Rosewood</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Our Premium Services</h2>
+          <p class="section-subtitle">Comprehensive laundry solutions tailored for the hospitality industry</p>
+        </div>
+        <div class="services-grid">
+          <!-- Service cards will be generated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY SERVICE -->
+    <section class="emergency-service-section">
+      <div class="section-container">
+        <div class="emergency-service-content">
+          <div class="emergency-icon-wrapper">
+            <i data-lucide="alert-circle"></i>
+          </div>
+          <div class="emergency-text">
+            <h3 class="emergency-title">Need Emergency Laundry Service?</h3>
+            <p class="emergency-description">We understand that hospitality never sleeps. Our 24/7 emergency hotline ensures you're never left without clean linens.</p>
+          </div>
+          <div class="emergency-actions">
+            <a href="tel:+442071234567" class="emergency-call-button">
+              <i data-lucide="phone"></i>
+              Call Emergency Hotline
+            </a>
+            <button class="emergency-whatsapp-button" onclick="handleWhatsAppClick()">
+              <i data-lucide="message-circle"></i>
+              WhatsApp Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="about" class="why-choose-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Why Choose London Premium Laundry?</h2>
+          <p class="section-subtitle">Industry-leading service that keeps your business running smoothly</p>
+        </div>
+        <div class="features-grid">
+          <!-- Features will be generated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">What Our Clients Say</h2>
+          <p class="section-subtitle">Trusted by London's premier hospitality establishments</p>
+        </div>
+        <div class="testimonials-carousel">
+          <button class="testimonial-nav-button prev" onclick="prevTestimonial()">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <div class="testimonial-card" id="testimonialCard">
+            <!-- Testimonial content will be updated by JavaScript -->
+          </div>
+          <button class="testimonial-nav-button next" onclick="nextTestimonial()">
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+        <div class="testimonial-dots" id="testimonialDots">
+          <!-- Dots will be generated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">Ready to experience premium laundry service? Contact us today</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3 class="contact-info-title">Contact Information</h3>
+            <p class="contact-info-description">Reach out to us through any of these channels. We're here to help your business succeed.</p>
+            <div class="contact-methods">
+              <a href="tel:+442071234567" class="contact-method">
+                <i data-lucide="phone"></i>
+                <div>
+                  <div class="contact-method-label">Phone</div>
+                  <div class="contact-method-value">+44 20 7123 4567</div>
+                </div>
+              </a>
+              <a href="tel:+442071234567" class="contact-method emergency">
+                <i data-lucide="alert-circle"></i>
+                <div>
+                  <div class="contact-method-label">24/7 Emergency Hotline</div>
+                  <div class="contact-method-value">+44 20 7123 4567</div>
+                </div>
+              </a>
+              <a href="mailto:info@londonpremiumlaundry.co.uk" class="contact-method">
+                <i data-lucide="mail"></i>
+                <div>
+                  <div class="contact-method-label">Email</div>
+                  <div class="contact-method-value">info@londonpremiumlaundry.co.uk</div>
+                </div>
+              </a>
+              <button class="contact-method whatsapp-method" onclick="handleWhatsAppClick()">
+                <i data-lucide="message-circle"></i>
+                <div>
+                  <div class="contact-method-label">WhatsApp Business</div>
+                  <div class="contact-method-value">Chat with us instantly</div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div class="contact-form-container">
+            <h3 class="contact-form-title">Request a Quote</h3>
+            <form class="contact-form" onsubmit="handleFormSubmit(event)">
+              <div class="form-group">
+                <label for="name" class="form-label">Business Name *</label>
+                <input type="text" id="name" class="form-input" placeholder="Your hotel or restaurant name" required>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone Number *</label>
+                <input type="tel" id="phone" class="form-input" placeholder="+44" required>
+              </div>
+              <div class="form-group">
+                <label for="service" class="form-label">Service Interested In</label>
+                <select id="service" class="form-input">
+                  <option value="">Select a service</option>
+                  <option value="hotel">Hotel Linen Services</option>
+                  <option value="restaurant">Restaurant Laundry Solutions</option>
+                  <option value="gym">Gym & Spa Towel Management</option>
+                  <option value="eco">Eco-Friendly Cleaning</option>
+                  <option value="247">24/7 Collection & Delivery</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" class="form-textarea" rows="4" placeholder="Tell us about your laundry needs..."></textarea>
+              </div>
+              <button type="submit" class="form-submit-button">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Footer Container -->
+  <div id="footer"></div>
+  
+  <!-- WhatsApp Floating Button -->
+  <button class="whatsapp-float" onclick="handleWhatsAppClick()">
+    <i data-lucide="message-circle"></i>
+  </button>
+  
+  <!-- Bootstrap JS Bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Your Custom JavaScript -->
+  <script src="assets/script.js"></script>
+</body>
+</html>
